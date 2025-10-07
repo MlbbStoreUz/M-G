@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>M & G Wedding</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
 <style>
@@ -17,11 +18,10 @@ html, body{
   overflow-x:hidden;
   background-color:#000;
 }
-.wrapper{height:100dvh;overflow:hidden;}
+.wrapper{height:100vh;overflow:hidden;}
 .sections{height:100%;transition:transform 0.8s ease;}
 section{
   height:100vh;
-  height:100dvh; /* yangi o‘lchov – mobil brauzerlarda to‘liq fon */
   display:flex;
   align-items:center;
   justify-content:center;
@@ -81,11 +81,13 @@ section.bg-en-2{background-image:url('images/desktop/2-en.png');}
 section.bg-en-3{background-image:url('images/desktop/3-en.png');}
 section.bg-en-4{background-image:url('images/desktop/4-en.png');}
 
+/* Uzbek */
 section.bg-uz-1{background-image:url('images/desktop/1-uz.png');}
 section.bg-uz-2{background-image:url('images/desktop/2-uz.png');}
 section.bg-uz-3{background-image:url('images/desktop/3-uz.png');}
 section.bg-uz-4{background-image:url('images/desktop/4-uz.png');}
 
+/* Russian */
 section.bg-ru-1{background-image:url('images/desktop/1-ru.png');}
 section.bg-ru-2{background-image:url('images/desktop/2-ru.png');}
 section.bg-ru-3{background-image:url('images/desktop/3-ru.png');}
@@ -112,39 +114,40 @@ section.bg-ru-4{background-image:url('images/desktop/4-ru.png');}
 /* === Countdown Timer === */
 .countdown{
   display:flex;
-  gap:25px;
-  background:rgba(255,255,255,0.05);
-  padding:25px 45px;
-  border-radius:25px;
-  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+  gap:30px;
   text-align:center;
   flex-wrap:wrap;
+  justify-content:center;
 }
 .time-box span{
   display:block;
-  font-size:52px;
+  font-size:50px;
   font-weight:700;
   color:rgba(114,133,112,1);
-  font-family:'Playfair Display',serif;
+  font-family:'Cinzel',serif;
 }
 .time-box p{
   margin-top:5px;
-  font-size:18px;
+  font-size:32px;
   color:rgba(114,133,112,1);
-  letter-spacing:1px;
+  font-family:'Poppins',sans-serif;
 }
 
 /* === Map === */
 .map-container{
   position:absolute;
-  bottom:10%;
+  bottom:15%;
   left:50%;
   transform:translateX(-50%);
   width:75%;
-  height:45%;
+  height:53%;
   border-radius:50px;
   overflow:hidden;
-  backdrop-filter:blur(10px);
+
+  /* Blur effect with Safari support */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+
   background:rgba(255,255,255,0.1);
   border:10px solid rgba(255,255,255,0.384);
 }
@@ -155,38 +158,26 @@ section.bg-ru-4{background-image:url('images/desktop/4-ru.png');}
   border-radius:48px;
 }
 
-/* === MOBILE RESPONSIVE === */
+/* === MOBILE RESPONSIVE DESIGN === */
 @media (max-width:768px){
-  .controls{top:8px;right:8px;}
-  .language-switcher button{
-    padding:3px 7px;
-    font-size:12px;
-  }
-  .audio-control button{
-    padding:5px 7px;
-    font-size:20px;
-  }
+  .controls{top:10px;right:10px;}
+  .language-switcher button{padding:3px 7px;font-size:12px;border-radius:4px;}
+  .audio-control button{padding:1px 1px;font-size:20px;}
 
-  /* Timer biroz kattaroq */
-  .countdown{
-    gap:12px;
-    padding:18px 25px;
-    border-radius:20px;
-  }
-  .time-box span{font-size:34px;}
-  .time-box p{font-size:13px;}
+  /* Timer */
+  .countdown{gap:20px;}
+  .time-box span{font-size:60px;}
+  .time-box p{font-size:14px;}
 
-  /* Map — balandroq joyda, bo‘yiga uzunroq */
+  /* Map */
   .map-container{
-    bottom:12%;
-    width:88%;
-    height:55%;
-    border-radius:30px;
-    border:6px solid rgba(255,255,255,0.3);
+    width:90%;
+    height:65%;
+    bottom:18%;
+    border-radius:25px;
+    border:10px solid rgba(255, 255, 255, 0.089);
   }
-  .map-container iframe{
-    border-radius:24px;
-  }
+  .map-container iframe{border-radius:20px;}
 }
 </style>
 </head>
@@ -220,7 +211,12 @@ section.bg-ru-4{background-image:url('images/desktop/4-ru.png');}
     <section id="section3" class="bg-en-3"></section>
     <section id="section4" class="bg-en-4">
       <div class="map-container">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2994.8230708741503!2d69.30075654232787!3d41.35619925324081!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38aef35bcf9e1e1f%3A0xb14834e1af288ceb!2sSantini%20bar%20%26%20terrace!5e0!3m2!1sru!2s!4v1759728895559!5m2!1sru!2s" allowfullscreen="" loading="lazy"></iframe>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2994.8230708741503!2d69.30075654232787!3d41.35619925324081!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38aef35bcf9e1e1f%3A0xb14834e1af288ceb!2sSantini%20bar%20%26%20terrace!5e0!3m2!1sru!2s!4v1759728895559!5m2!1sru!2s"
+          title="Wedding location map - Santini Restaurant"
+            allowfullscreen
+            loading="lazy">
+        </iframe>
       </div>
     </section>
   </div>
@@ -236,7 +232,7 @@ let currentIndex=0,isScrolling=false;
 function goToSection(i){
   if(i<0||i>=sections.length)return;
   currentIndex=i;
-  container.style.transform=`translateY(${-i*100}dvh)`;
+  container.style.transform=`translateY(${-i*100}vh)`;
 }
 function handleScroll(delta){
   if(isScrolling)return;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -140,9 +140,9 @@
   <div class="intro" id="intro">
     <div class="intro-controls">
       <div class="language-audio">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="uz">UZ</button>
+        <button class="lang-btn active" data-lang="uz">UZ</button>
         <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
         <button class="audio-btn" id="introAudioBtn"><span class="material-icons" id="introAudioIcon">volume_up</span></button>
       </div>
     </div>
@@ -154,9 +154,9 @@
   <!-- MAIN CONTROLS -->
   <div class="main-controls" id="mainControls">
     <div class="language-audio">
-      <button class="lang-btn active" data-lang="en">EN</button>
-      <button class="lang-btn" data-lang="uz">UZ</button>
+      <button class="lang-btn active" data-lang="uz">UZ</button>
       <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
       <button class="audio-btn" id="audioBtn"><span class="material-icons" id="mainAudioIcon">volume_up</span></button>
     </div>
   </div>
@@ -268,7 +268,7 @@ function changeLang(lang){
   sectionEls.forEach((sec,i)=>{ sec.style.backgroundImage=`url('images/${type}/${i+1}-${lang}${suffix}.png')`; });
 }
 allLangBtns.forEach(b=>b.addEventListener('click',()=>changeLang(b.dataset.lang)));
-changeLang('en');
+changeLang('uz');
 
 // 🔹 Countdown
 function updateCountdown(){

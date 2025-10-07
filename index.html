@@ -1,305 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>M & G Wedding</title>
 
 <!-- Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tangerine:wght@700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-html, body{
-  height:100%;
-  scroll-behavior:smooth;
-  font-family:'Poppins',sans-serif;
-  overflow-x:hidden;
-  background-color:#000;
-}
-.wrapper{height:100vh;overflow:hidden;}
-.sections{height:100%;transition:transform 0.8s ease;}
-section{
-  height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  position:relative;
-}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:'Poppins',sans-serif;overflow:hidden;background:#fff}
+  .controls, .intro-controls{display:flex;gap:12px;align-items:center}
+  button{cursor:pointer}
 
-/* === Controls === */
-.controls{
-  position:fixed;
-  top:20px;
-  right:20px;
-  display:flex;
-  justify-content:flex-end;
-  z-index:999;
-}
-.language-audio{display:flex;gap:15px;align-items:center;}
-.language-switcher button{
-  padding:5px 10px;
+  /* INTRO */
+  .intro{
+    position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1200;transition:opacity .6s ease;
+  }
+  .intro.hide{opacity:0;pointer-events:none}
+  .intro .intro-controls{position:absolute;top:18px;right:18px;z-index:1300}
+  .intro h1{
+    font-family:'Tangerine',cursive;
+    font-size:140px;color:#6e7f6b;margin-bottom:6px;line-height:1;text-align:center;
+  }
+  .intro h2{font-family:'Playfair Display',serif;font-size:20px;color:#6e7f6b;margin-bottom:28px;text-align:center;}
+  .intro .cta{
+    padding:12px 28px;border-radius:10px;border:none;background:#728570;color:#fff;font-size:18px;
+    transition:transform .15s ease;
+  }
+  .intro .cta:active{transform:scale(.98)}
+
+  /* Controls */
+.lang-btn, .audio-btn{
   background:#fff;
-  border:1px solid rgba(114,133,112,0.541);
+  border:1px solid rgba(114,133,112,.5);
   color:rgba(114,133,112,1);
-  font-size:14px;
-  cursor:pointer;
-  border-radius:5px;
-  transition:0.2s;
-}
-.language-switcher button.active{
-  background:rgba(114,133,112,1);
-  color:#fff;
-  border:1px solid #fff;
-}
-.audio-control button{
-  padding:8px 10px;
-  background:#fff;
-  border:1px solid rgba(114,133,112,0.541);
-  font-size:24px;
-  cursor:pointer;
+  padding:6px 10px;
   border-radius:6px;
-  color:rgba(114,133,112,1);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  transition:0.2s;
+  font-size:14px;
+  transition:0.3s;
 }
-.audio-control button.active{
+.lang-btn.active,
+.audio-btn.active{
   background:rgba(114,133,112,1);
   color:#fff;
-  border:1px solid #fff;
+  border-color:#fff;
 }
 
-/* === Desktop Backgrounds === */
-section.bg-en-1{background-image:url('images/desktop/1-en.png');}
-section.bg-en-2{background-image:url('images/desktop/2-en.png');}
-section.bg-en-3{background-image:url('images/desktop/3-en.png');}
-section.bg-en-4{background-image:url('images/desktop/4-en.png');}
-
-/* Uzbek */
-section.bg-uz-1{background-image:url('images/desktop/1-uz.png');}
-section.bg-uz-2{background-image:url('images/desktop/2-uz.png');}
-section.bg-uz-3{background-image:url('images/desktop/3-uz.png');}
-section.bg-uz-4{background-image:url('images/desktop/4-uz.png');}
-
-/* Russian */
-section.bg-ru-1{background-image:url('images/desktop/1-ru.png');}
-section.bg-ru-2{background-image:url('images/desktop/2-ru.png');}
-section.bg-ru-3{background-image:url('images/desktop/3-ru.png');}
-section.bg-ru-4{background-image:url('images/desktop/4-ru.png');}
-
-/* === Mobile Backgrounds === */
-@media (max-width:768px){
-  section.bg-en-1{background-image:url('images/mobile/1-en-mobile.png');}
-  section.bg-en-2{background-image:url('images/mobile/2-en-mobile.png');}
-  section.bg-en-3{background-image:url('images/mobile/3-en-mobile.png');}
-  section.bg-en-4{background-image:url('images/mobile/4-en-mobile.png');}
-
-  section.bg-uz-1{background-image:url('images/mobile/1-uz-mobile.png');}
-  section.bg-uz-2{background-image:url('images/mobile/2-uz-mobile.png');}
-  section.bg-uz-3{background-image:url('images/mobile/3-uz-mobile.png');}
-  section.bg-uz-4{background-image:url('images/mobile/4-uz-mobile.png');}
-
-  section.bg-ru-1{background-image:url('images/mobile/1-ru-mobile.png');}
-  section.bg-ru-2{background-image:url('images/mobile/2-ru-mobile.png');}
-  section.bg-ru-3{background-image:url('images/mobile/3-ru-mobile.png');}
-  section.bg-ru-4{background-image:url('images/mobile/4-ru-mobile.png');}
+/* 🔊 faqat ikonani kattalashtirish */
+.audio-btn .material-icons {
+  font-size:15px;  /* ikonani kattalashtiradi */
+  line-height:1;
+  transform:translateY(1px); /* markazda chiroyli turadi */
 }
 
-/* === Countdown Timer === */
-.countdown{
-  display:flex;
-  gap:30px;
-  text-align:center;
-  flex-wrap:wrap;
-  justify-content:center;
-}
-.time-box span{
-  display:block;
-  font-size:50px;
-  font-weight:700;
-  color:rgba(114,133,112,1);
-  font-family:'Cinzel',serif;
-}
-.time-box p{
-  margin-top:5px;
-  font-size:32px;
-  color:rgba(114,133,112,1);
-  font-family:'Poppins',sans-serif;
-}
 
-/* === Map === */
-.map-container{
-  position:absolute;
-  bottom:15%;
-  left:50%;
-  transform:translateX(-50%);
-  width:75%;
-  height:53%;
-  border-radius:50px;
-  overflow:hidden;
 
-  /* Blur effect with Safari support */
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
 
-  background:rgba(255,255,255,0.1);
-  border:10px solid rgba(255,255,255,0.384);
-}
-.map-container iframe{
-  width:100%;
-  height:100%;
-  border:0;
-  border-radius:48px;
-}
-
-/* === MOBILE RESPONSIVE DESIGN === */
-@media (max-width:768px){
-  .controls{top:10px;right:10px;}
-  .language-switcher button{padding:3px 7px;font-size:12px;border-radius:4px;}
-  .audio-control button{padding:1px 1px;font-size:20px;}
+  /* MAIN */
+  .wrapper{height:100vh;overflow:hidden;position:relative;z-index:1}
+  .sections{height:100%;transition:transform .8s ease}
+  section{height:100vh;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;position:relative}
 
   /* Timer */
-  .countdown{gap:20px;}
-  .time-box span{font-size:60px;}
-  .time-box p{font-size:14px;}
-
-  /* Map */
-  .map-container{
-    width:90%;
-    height:65%;
-    bottom:18%;
-    border-radius:25px;
-    border:10px solid rgba(255, 255, 255, 0.089);
+  .countdown{
+    display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;
   }
-  .map-container iframe{border-radius:20px;}
+  .time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* shu qo‘shildi */
+  min-width: 84px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
+
+.time-box .num {
+  font-family: 'Great Vibes', cursive; /* nafis font */
+  font-size: 48px;
+  color:#6e8b6e; /* yumshoq pastel-yashil */
+  line-height: 1;
+   /* shu qo‘shildi */
+}
+
+.time-box .label {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color:#6e8b6e; /* yumshoq pastel-yashil */
+  margin-top: 2px; /* raqam bilan label orasidagi masofa */
+  line-height: 1; /* shu qo‘shildi */
+}
+
+
+  .count-title{
+  font-family:'Great Vibes', cursive;
+  color:#6e8b6e;
+  font-size:28px;
+  text-align:center;
+  margin-bottom:14px;
+  letter-spacing:1px;
+
+}
+
+.count-footer{
+  font-family:'Great Vibes', cursive;
+  color:#6e8b6e;
+  font-size:28px;
+  text-align:center;
+  margin-top:12px;
+  letter-spacing:1px;
+
+}
+
+  /* Map container */
+  .map-container{
+    position:absolute;bottom:12%;left:50%;transform:translateX(-50%);
+    width:72%;height:52%;border-radius:40px;overflow:hidden;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.08);border:8px solid rgba(255,255,255,0.18);
+  }
+  .map-container iframe{width:100%;height:100%;border:0;border-radius:12px}
+
+  /* Controls */
+  .main-controls{position:fixed;top:18px;right:18px;z-index:1100;display:flex;gap:12px;align-items:center;display:none}
+
+  @media (max-width:768px){
+    .intro h1{font-size:92px}
+    .intro h2{font-size:16px}
+    .intro .intro-controls{top:12px;right:12px}
+    .main-controls{top:12px;right:12px}
+    .time-box .num{font-size:46px}
+    .time-box .label{font-size:16px}
+    .map-container{width:92%;height:64%;bottom:16%;border-radius:20px}
+  }
+  @media (max-width:420px){
+    .intro h1{font-size:72px}
+    .time-box .num{font-size:48px}
+  }
 </style>
 </head>
 <body>
 
-<!-- Controls -->
-<div class="controls">
-  <div class="language-audio">
-    <div class="language-switcher">
-      <button data-lang="en" class="active">EN</button>
-      <button data-lang="uz">UZ</button>
-      <button data-lang="ru">RU</button>
+  <!-- INTRO -->
+  <div class="intro" id="intro">
+    <div class="intro-controls">
+      <div class="language-audio">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="audio-btn" id="introAudioBtn"><span class="material-icons" id="introAudioIcon">volume_up</span></button>
+      </div>
     </div>
-    <div class="audio-control">
-      <button id="audioBtn"><span class="material-icons">volume_up</span></button>
+    <h1 id="introTitle">M &amp; G</h1>
+    <h2 id="introSub">Wedding Invitation</h2>
+    <button class="cta" id="openInvite">Open Invitation</button>
+  </div>
+
+  <!-- MAIN CONTROLS -->
+  <div class="main-controls" id="mainControls">
+    <div class="language-audio">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="audio-btn" id="audioBtn"><span class="material-icons" id="mainAudioIcon">volume_up</span></button>
     </div>
   </div>
-</div>
 
-<div class="wrapper">
-  <div class="sections">
-    <section id="section1" class="bg-en-1"></section>
-    <section id="section2" class="bg-en-2">
-      <div class="countdown">
-        <div class="time-box"><span id="days">0</span><p>Days</p></div>
-        <div class="time-box"><span id="hours">0</span><p>Hours</p></div>
-        <div class="time-box"><span id="minutes">0</span><p>Minutes</p></div>
-        <div class="time-box"><span id="seconds">0</span><p>Seconds</p></div>
-      </div>
-    </section>
-    <section id="section3" class="bg-en-3"></section>
-    <section id="section4" class="bg-en-4">
-      <div class="map-container">
-        <iframe 
-          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2994.8230708741503!2d69.30075654232787!3d41.35619925324081!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38aef35bcf9e1e1f%3A0xb14834e1af288ceb!2sSantini%20bar%20%26%20terrace!5e0!3m2!1sru!2s!4v1759728895559!5m2!1sru!2s"
-          title="Wedding location map - Santini Restaurant"
-            allowfullscreen
-            loading="lazy">
-        </iframe>
-      </div>
-    </section>
+  <!-- SECTIONS -->
+  <div class="wrapper">
+    <div class="sections" id="sections">
+      <section id="s1"></section>
+      <section id="s2">
+        <div>
+          <div class="count-title" id="countTitle">Until our important day</div>
+          <div class="countdown" id="countdownBox">
+            <div class="time-box"><div class="num" id="days">0</div><div class="label" id="lbl-days">Days</div></div>
+            <div class="time-box"><div class="num" id="hours">0</div><div class="label" id="lbl-hours">Hours</div></div>
+            <div class="time-box"><div class="num" id="minutes">0</div><div class="label" id="lbl-minutes">Minutes</div></div>
+            <div class="time-box"><div class="num" id="seconds">0</div><div class="label" id="lbl-seconds">Seconds</div></div>
+          </div>
+          <div class="count-footer" id="countFooter">Stayed</div>
+        </div>
+      </section>
+      <section id="s3"></section>
+      <section id="s4">
+        <div class="map-container">
+          <iframe
+            title="Wedding location map - Santini Restaurant"
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2994.8230708741503!2d69.30075654232787!3d41.35619925324081!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38aef35bcf9e1e1f%3A0xb14834e1af288ceb!2sSantini%20bar%20%26%20terrace!5e0!3m2!1sru!2s!4v1759728895559!5m2!1sru!2s"
+            allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </section>
+    </div>
   </div>
-</div>
 
-<audio id="bgAudio" src="audio/song.mp3" autoplay loop></audio>
+  <audio id="bgAudio" src="audio/song.mp3" loop></audio>
 
 <script>
-// Scroll
-const container=document.querySelector('.sections');
-const sections=document.querySelectorAll('section');
-let currentIndex=0,isScrolling=false;
-function goToSection(i){
-  if(i<0||i>=sections.length)return;
-  currentIndex=i;
-  container.style.transform=`translateY(${-i*100}vh)`;
+const intro = document.getElementById('intro');
+const openInvite = document.getElementById('openInvite');
+const mainControls = document.getElementById('mainControls');
+const sections = document.getElementById('sections');
+const sectionEls = document.querySelectorAll('.sections > section');
+
+const introLangBtns = Array.from(intro.querySelectorAll('.lang-btn'));
+const mainLangBtns = Array.from(mainControls.querySelectorAll('.lang-btn'));
+const allLangBtns = [...introLangBtns, ...mainLangBtns];
+
+const bgAudio = document.getElementById('bgAudio');
+const introAudioBtn = document.getElementById('introAudioBtn');
+const mainAudioBtn = document.getElementById('audioBtn');
+const introAudioIcon = document.getElementById('introAudioIcon');
+const mainAudioIcon = document.getElementById('mainAudioIcon');
+
+function updateAudioIcons(isPlaying){
+  const icon = isPlaying ? 'volume_up' : 'volume_off';
+  introAudioIcon.textContent = icon;
+  mainAudioIcon.textContent = icon;
 }
-function handleScroll(delta){
-  if(isScrolling)return;
-  isScrolling=true;
-  if(delta>0&&currentIndex<sections.length-1)goToSection(currentIndex+1);
-  else if(delta<0&&currentIndex>0)goToSection(currentIndex-1);
-  setTimeout(()=>isScrolling=false,900);
+function toggleAudio(){
+  if(bgAudio.paused){bgAudio.currentTime=0;bgAudio.play();updateAudioIcons(true);}
+  else{bgAudio.pause();updateAudioIcons(false);}
 }
-window.addEventListener('wheel',e=>handleScroll(e.deltaY),{passive:true});
-let startY=0;
-window.addEventListener('touchstart',e=>startY=e.touches[0].clientY);
-window.addEventListener('touchend',e=>{
-  let diff=startY-e.changedTouches[0].clientY;
-  if(Math.abs(diff)>50)handleScroll(diff);
-});
+introAudioBtn.onclick = toggleAudio;
+mainAudioBtn.onclick = toggleAudio;
+window.addEventListener('load',()=>{bgAudio.play().then(()=>updateAudioIcons(true)).catch(()=>updateAudioIcons(false));});
 
-// Language switching
-const langButtons=document.querySelectorAll('.language-switcher button');
-const bgAudio=document.getElementById('bgAudio');
-const audioBtn=document.getElementById('audioBtn');
-const audioIcon=audioBtn.querySelector('span');
+openInvite.onclick = ()=>{ intro.classList.add('hide'); setTimeout(()=>{mainControls.style.display='flex';},500); };
 
-function setLanguage(lang){
-  sections.forEach((sec,i)=>sec.className=`bg-${lang}-${i+1}`);
-  langButtons.forEach(b=>b.classList.remove('active'));
-  document.querySelector(`.language-switcher button[data-lang=${lang}]`).classList.add('active');
-}
-langButtons.forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));
+let idx=0,isScroll=false;
+function go(i){if(i<0||i>=sectionEls.length)return;idx=i;sections.style.transform=`translateY(${-i*100}vh)`;}
+window.addEventListener('wheel',e=>{if(isScroll)return;isScroll=true;if(e.deltaY>0&&idx<sectionEls.length-1)go(idx+1);else if(e.deltaY<0&&idx>0)go(idx-1);setTimeout(()=>isScroll=false,700);},{passive:true});
+let touchY=0;
+window.addEventListener('touchstart',e=>touchY=e.touches[0].clientY);
+window.addEventListener('touchend',e=>{const d=touchY-e.changedTouches[0].clientY;if(Math.abs(d)>50){if(d>0&&idx<sectionEls.length-1)go(idx+1);else if(d<0&&idx>0)go(idx-1);}});
 
-// Audio control
-audioBtn.addEventListener('click',()=>{
-  if(bgAudio.muted){
-    bgAudio.muted=false;
-    audioIcon.textContent='volume_up';
-    audioBtn.classList.add('active');
-  }else{
-    bgAudio.muted=true;
-    audioIcon.textContent='volume_off';
-    audioBtn.classList.remove('active');
-  }
-});
-window.addEventListener('load',()=>{
-  bgAudio.play().catch(()=>bgAudio.muted=true);
-});
-
-// Countdown
-const countdown=()=>{
-  const endDate=new Date("September 15, 2026 00:00:00").getTime();
-  const now=new Date().getTime();
-  const diff=endDate-now;
-  if(diff<0){
-    document.querySelector('.countdown').innerHTML="<h2 style='color:#fff'>Wedding Day 🎉</h2>";
-    clearInterval(timerInterval);
-    return;
-  }
-  const days=Math.floor(diff/(1000*60*60*24));
-  const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
-  const minutes=Math.floor((diff%(1000*60*60))/(1000*60));
-  const seconds=Math.floor((diff%(1000*60))/1000);
-  document.getElementById('days').textContent=days;
-  document.getElementById('hours').textContent=hours;
-  document.getElementById('minutes').textContent=minutes;
-  document.getElementById('seconds').textContent=seconds;
+const locales={
+  en:{introSub:"Wedding Invitation",openBtn:"Open Invitation",countTitle:"Until our important day",footer:"Stayed.",days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds"},
+  uz:{introSub:"Nikoh to‘yi taklifnomasi",openBtn:"Taklifnomani ochish",countTitle:"Bizning muhim kunimizgacha",footer:"Qoldi.",days:"Kun",hours:"Soat",minutes:"Daqiqa",seconds:"Soniya"},
+  ru:{introSub:"Свадебное приглашение",openBtn:"Открыть приглашение",countTitle:"До нашего важного дня",footer:"Осталось.",days:"Дней",hours:"Часов",minutes:"Минут",seconds:"Секунд"}
 };
-const timerInterval=setInterval(countdown,1000);
-countdown();
-</script>
+const countTitle=document.getElementById('countTitle'),countFooter=document.getElementById('countFooter');
+const lblDays=document.getElementById('lbl-days'),lblHours=document.getElementById('lbl-hours'),
+lblMinutes=document.getElementById('lbl-minutes'),lblSeconds=document.getElementById('lbl-seconds');
 
+function setLangBtns(lang){ allLangBtns.forEach(b=>b.classList.toggle('active',b.dataset.lang===lang)); }
+function changeLang(lang){
+  setLangBtns(lang);
+  const l=locales[lang];
+  document.getElementById('introSub').textContent=l.introSub;
+  openInvite.textContent=l.openBtn;
+  countTitle.textContent=l.countTitle;
+  countFooter.textContent=l.footer;
+  lblDays.textContent=l.days;lblHours.textContent=l.hours;lblMinutes.textContent=l.minutes;lblSeconds.textContent=l.seconds;
+
+  const type=window.innerWidth<=768?'mobile':'desktop';
+  const suffix=window.innerWidth<=768?'-mobile':'';
+  sectionEls.forEach((sec,i)=>{ sec.style.backgroundImage=`url('images/${type}/${i+1}-${lang}${suffix}.png')`; });
+}
+allLangBtns.forEach(b=>b.addEventListener('click',()=>changeLang(b.dataset.lang)));
+changeLang('en');
+
+function updateCountdown(){
+  const end=new Date("September 15, 2026 00:00:00").getTime();
+  const diff=end-Date.now();
+  if(diff<=0)return;
+  const d=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000),
+        m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
+  days.textContent=d;hours.textContent=h;minutes.textContent=m;seconds.textContent=s;
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+window.addEventListener('resize',()=>{ const active=allLangBtns.find(b=>b.classList.contains('active')); if(active)changeLang(active.dataset.lang); });
+</script>
 </body>
 </html>

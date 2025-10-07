@@ -48,16 +48,12 @@
   color:#fff;
   border-color:#fff;
 }
-
-/* 🔊 faqat ikonani kattalashtirish */
+/* 🔊 ikonani kattalashtirish */
 .audio-btn .material-icons {
-  font-size:15px;  /* ikonani kattalashtiradi */
+  font-size:18px;  /* ikonani kattalashtirdi */
   line-height:1;
-  transform:translateY(1px); /* markazda chiroyli turadi */
+  transform:translateY(1px);
 }
-
-
-
 
   /* MAIN */
   .wrapper{height:100vh;overflow:hidden;position:relative;z-index:1}
@@ -72,7 +68,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* shu qo‘shildi */
+  justify-content: flex-start;
   min-width: 84px;
   padding: 8px 10px;
   border-radius: 12px;
@@ -80,34 +76,28 @@
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
-
 .time-box .num {
-  font-family: 'Great Vibes', cursive; /* nafis font */
+  font-family: 'Great Vibes', cursive;
   font-size: 48px;
-  color:#6e8b6e; /* yumshoq pastel-yashil */
+  color:#6e8b6e;
   line-height: 1;
-   /* shu qo‘shildi */
 }
-
 .time-box .label {
   font-family: 'Playfair Display', serif;
   font-size: 14px;
-  color:#6e8b6e; /* yumshoq pastel-yashil */
-  margin-top: 2px; /* raqam bilan label orasidagi masofa */
-  line-height: 1; /* shu qo‘shildi */
+  color:#6e8b6e;
+  margin-top: 2px;
+  line-height: 1;
 }
 
-
-  .count-title{
+.count-title{
   font-family:'Great Vibes', cursive;
   color:#6e8b6e;
   font-size:28px;
   text-align:center;
   margin-bottom:14px;
   letter-spacing:1px;
-
 }
-
 .count-footer{
   font-family:'Great Vibes', cursive;
   color:#6e8b6e;
@@ -115,7 +105,6 @@
   text-align:center;
   margin-top:12px;
   letter-spacing:1px;
-
 }
 
   /* Map container */
@@ -224,16 +213,30 @@ function updateAudioIcons(isPlaying){
   introAudioIcon.textContent = icon;
   mainAudioIcon.textContent = icon;
 }
+
+// 🔹 Avtomatik play 1 sekunddan keyin
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    bgAudio.play().then(()=>updateAudioIcons(true)).catch(()=>updateAudioIcons(false));
+  }, 1000);
+});
+
+// 🔹 Tugma orqali pause/play
 function toggleAudio(){
-  if(bgAudio.paused){bgAudio.currentTime=0;bgAudio.play();updateAudioIcons(true);}
-  else{bgAudio.pause();updateAudioIcons(false);}
+  if(bgAudio.paused){
+    bgAudio.play().then(()=>updateAudioIcons(true)).catch(()=>updateAudioIcons(false));
+  } else {
+    bgAudio.pause();
+    updateAudioIcons(false);
+  }
 }
 introAudioBtn.onclick = toggleAudio;
 mainAudioBtn.onclick = toggleAudio;
-window.addEventListener('load',()=>{bgAudio.play().then(()=>updateAudioIcons(true)).catch(()=>updateAudioIcons(false));});
 
+// 🔹 Introdan mainga o'tish
 openInvite.onclick = ()=>{ intro.classList.add('hide'); setTimeout(()=>{mainControls.style.display='flex';},500); };
 
+// 🔹 Section scroll
 let idx=0,isScroll=false;
 function go(i){if(i<0||i>=sectionEls.length)return;idx=i;sections.style.transform=`translateY(${-i*100}vh)`;}
 window.addEventListener('wheel',e=>{if(isScroll)return;isScroll=true;if(e.deltaY>0&&idx<sectionEls.length-1)go(idx+1);else if(e.deltaY<0&&idx>0)go(idx-1);setTimeout(()=>isScroll=false,700);},{passive:true});
@@ -261,12 +264,13 @@ function changeLang(lang){
   lblDays.textContent=l.days;lblHours.textContent=l.hours;lblMinutes.textContent=l.minutes;lblSeconds.textContent=l.seconds;
 
   const type=window.innerWidth<=768?'mobile':'desktop';
-  const suffix=window.innerWidth<=768?'-mobile':'';
+  const suffix=window.innerWidth<=768?'-mobile':''; 
   sectionEls.forEach((sec,i)=>{ sec.style.backgroundImage=`url('images/${type}/${i+1}-${lang}${suffix}.png')`; });
 }
 allLangBtns.forEach(b=>b.addEventListener('click',()=>changeLang(b.dataset.lang)));
 changeLang('en');
 
+// 🔹 Countdown
 function updateCountdown(){
   const end=new Date("September 15, 2026 00:00:00").getTime();
   const diff=end-Date.now();

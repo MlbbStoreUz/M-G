@@ -128,3 +128,4 @@ window.addEventListener('resize', () => {
   const active = allLangBtns.find(b => b.classList.contains('active'));
   if (active) changeLang(active.dataset.lang);
 });
+

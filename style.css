@@ -220,14 +220,20 @@ section {
 }
 
 /* -------- Responsive -------- */
+/* -------- Responsive -------- */
 @media (max-width: 768px) {
   /* Responsive for smaller screens */
   .intro h1 { font-size: 110px; }
   .intro h2 { font-size: 16px; }
   .intro .intro-controls { top: 68%; } /* Pastga tushirish */
   .main-controls { top: 12px; right: 12px; }
-  .time-box .num { font-size: 40px; } /* Raqamlar uchun kichikroq font */
-  .time-box .label { font-size: 12px; } /* Etiketlar uchun kichikroq font */
+  .time-box .num {
+    font-size: 40px; /* Kichikroq raqamlar */
+    padding: 20px; /* Raqamlar orasidagi bo'shliqni kamaytirish */
+  } 
+  .time-box .label {
+    font-size: 12px; /* Etiketlar uchun kichikroq font */
+  }
   .map-container {
     width: 92%;
     height: 64%;
@@ -239,6 +245,10 @@ section {
 @media (max-width: 420px) {
   /* Mobile small screens */
   .intro h1 { font-size: 72px; }
-  .time-box .num { font-size: 48px; } /* Raqamlar kichikroq */
+  .time-box .num { 
+    font-size: 36px; /* Kattaroq raqamlar uchun yana kichikroq */
+    padding: 15px; /* Kichik ekranlar uchun joyni kamaytirish */
+  }
   .time-box .label { font-size: 20px; } /* Etiketlar uchun font */
 }
+

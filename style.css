@@ -67,7 +67,7 @@ html, body {
 /* -------- Controls -------- */
 .intro-controls {
   position: absolute;
-  top:  64%;  /* Bu qiymatni ko'proq qilish orqali tugmalarni pastroqqa joylashtirasiz */
+  top:  70%;  /* Tushirish uchun, mobilda pastroq joylashtirish */
   z-index: 1300;
   display: flex;
   gap: 20px;
@@ -75,7 +75,6 @@ html, body {
   justify-content: center;
   flex-direction: column;
 }
-
 
 .lang-btn, .audio-btn {
   background: #fff;
@@ -142,22 +141,26 @@ section {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  min-width: 84px;
-  padding: 8px 10px;
-  border-radius: 12px;
+  min-width: 120px; /* Kattaroq kenglik */
+ 
+}
+
+.time-box .num {
+  font-family: 'Great Vibes', cursive;
+  font-size: 92px;
+  color: #6e8b6e;
+  line-height: 1;
+  padding: 30px; /* Ichki bo'shliq */
+  border-radius: 50%; /* Burchaklar yumaloq bo'lishi uchun */
   background: rgba(255, 255, 255, 0.2);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
-.time-box .num {
-  font-family: 'Great Vibes', cursive;
-  font-size: 48px;
-  color: #6e8b6e;
-  line-height: 1;
-}
+
 .time-box .label {
   font-family: 'Playfair Display', serif;
-  font-size: 14px;
+  font-size: 25px;
   color: #6e8b6e;
   margin-top: 2px;
   line-height: 1;
@@ -166,7 +169,7 @@ section {
 .count-title {
   font-family: 'Great Vibes', cursive;
   color: #6e8b6e;
-  font-size: 28px;
+  font-size: 48px; /* Kattaroq font o'lchami */
   text-align: center;
   margin-bottom: 14px;
   letter-spacing: 1px;
@@ -175,9 +178,9 @@ section {
 .count-footer {
   font-family: 'Great Vibes', cursive;
   color: #6e8b6e;
-  font-size: 28px;
+  font-size: 48px;
   text-align: center;
-  margin-top: 12px;
+  margin-top: 32px;
   letter-spacing: 1px;
 }
 
@@ -218,12 +221,13 @@ section {
 
 /* -------- Responsive -------- */
 @media (max-width: 768px) {
+  /* Responsive for smaller screens */
   .intro h1 { font-size: 110px; }
   .intro h2 { font-size: 16px; }
-  .intro .intro-controls { top: 62%; }
+  .intro .intro-controls { top: 68%; } /* Pastga tushirish */
   .main-controls { top: 12px; right: 12px; }
-  .time-box .num { font-size: 46px; }
-  .time-box .label { font-size: 16px; }
+  .time-box .num { font-size: 60px; } /* Raqamlar uchun kichikroq font */
+  .time-box .label { font-size: 22px; } /* Etiketlar uchun kichikroq font */
   .map-container {
     width: 92%;
     height: 64%;
@@ -233,6 +237,8 @@ section {
 }
 
 @media (max-width: 420px) {
+  /* Mobile small screens */
   .intro h1 { font-size: 72px; }
-  .time-box .num { font-size: 48px; }
+  .time-box .num { font-size: 48px; } /* Raqamlar kichikroq */
+  .time-box .label { font-size: 20px; } /* Etiketlar uchun font */
 }

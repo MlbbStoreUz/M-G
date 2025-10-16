@@ -226,8 +226,8 @@ section {
   .intro h2 { font-size: 16px; }
   .intro .intro-controls { top: 68%; } /* Pastga tushirish */
   .main-controls { top: 12px; right: 12px; }
-  .time-box .num { font-size: 60px; } /* Raqamlar uchun kichikroq font */
-  .time-box .label { font-size: 22px; } /* Etiketlar uchun kichikroq font */
+  .time-box .num { font-size: 40px; } /* Raqamlar uchun kichikroq font */
+  .time-box .label { font-size: 12px; } /* Etiketlar uchun kichikroq font */
   .map-container {
     width: 92%;
     height: 64%;

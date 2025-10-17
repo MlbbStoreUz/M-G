@@ -280,10 +280,10 @@ section {
   }
 
   .time-box .num {
-    font-size: 10px;
-    padding: 12px;
-    width: 30px;
-    height: 30px;
+    font-size: 32px; /* Kichikroq raqamlar */
+    padding: 10px;
+    width: 60px;
+    height: 60px;
   }
 
   .time-box .label {
@@ -291,7 +291,7 @@ section {
   }
 
   .count-title, .count-footer {
-    font-size: 18px;
+    font-size: 16px; /* Kichikroq sarlavhalar */
   }
 
   .intro-controls {

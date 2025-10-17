@@ -226,21 +226,21 @@ section {
 @media (max-width: 768px) {
   /* Intro Section */
   .intro h1 {
-    font-size: 90px; /* Kichikroq */
+    font-size: 80px; /* H1 fontni yanada kichiklashtirish */
   }
 
   .intro h2 {
-    font-size: 18px; /* Kichikroq */
+    font-size: 16px; /* Kichikroq */
   }
 
   .intro .cta {
-    font-size: 16px; /* Kichikroq */
+    font-size: 14px; /* Kichikroq */
   }
 
   /* Countdown timer */
   .countdown {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
@@ -251,14 +251,14 @@ section {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    min-width: 90px; /* Kichikroq kenglik */
-    margin: 8px; /* Kerakli bo'shliq */
+    min-width: 70px; /* Kichikroq kenglik */
+    margin: 10px; /* Kerakli bo'shliq */
   }
 
   .time-box .num {
     font-family: 'Great Vibes', cursive;
-    font-size: 60px; /* Kichikroq raqamlar */
-    padding: 20px; /* Kamroq padding */
+    font-size: 50px; /* Raqamlar kichikroq */
+    padding: 18px; /* Kamroq padding */
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.2);
     -webkit-backdrop-filter: blur(6px);
@@ -268,62 +268,58 @@ section {
 
   .time-box .label {
     font-family: 'Playfair Display', serif;
-    font-size: 16px; /* Kichikroq etiketlar */
+    font-size: 14px; /* Etiketlarni kichikroq qilish */
     color: #6e8b6e;
-    margin-top: 6px; /* Bo'shliqni o'zgartirish */
+    margin-top: 6px;
+    line-height: 1;
   }
 
   .count-title, .count-footer {
-    font-size: 30px; /* Kichikroq title va footer */
+    font-size: 20px; /* Title va footerni kichikroq qilish */
   }
 
   /* Map container */
   .map-container {
-    width: 90%; /* Kenglikni kichiklashtirish */
-    height: 55%; /* Balandlikni kichiklashtirish */
-    bottom: 16%;
+    width: 92%;
+    height: 60%;
+    bottom: 18%;
     border-radius: 20px;
   }
 
   /* Mobil holatda intro control pastroqda */
   .intro-controls {
-    top: 68%; /* Ko'proq pastga tushirish */
+    top: 75%; /* Ko'proq pastga tushirish */
   }
 }
 
 /* -------- Extra Mobile (max-width: 420px) uchun dizayn -------- */
 @media (max-width: 420px) {
-  /* Intro section */
   .intro h1 {
     font-size: 60px; /* Super kichik */
   }
 
-  .intro h2 {
-    font-size: 14px; /* Kichikroq */
-  }
-
   .time-box .num {
-    font-size: 48px; /* Kichikroq raqamlar */
-    padding: 10px; /* Kamroq padding */
+    font-size: 40px; /* Raqamlar yana kichikroq */
+    padding: 12px; /* Kamroq padding */
   }
 
   .time-box .label {
-    font-size: 14px; /* Etiketlar yana kichikroq */
+    font-size: 12px; /* Etiketlar yana kichikroq */
   }
 
   .count-title, .count-footer {
-    font-size: 24px; /* Font o'lchamini kichiklashtirish */
+    font-size: 18px; /* Kichikroq font */
   }
 
   .map-container {
     width: 95%; /* Kenglikni yanada kichiklashtirish */
-    height: 60%; /* Kichikroq balandlik */
-    bottom: 14%;
+    height: 65%; /* Kichikroq balandlik */
+    bottom: 16%;
   }
 
   /* Mobil buttonlar uchun joyni kengaytirish */
   .intro-controls {
-    gap: 15px;
-    top: 75%; /* Pastroqqa tushirish */
+    gap: 10px;
+    top: 80%; /* Pastroqqa tushirish */
   }
 }

@@ -36,7 +36,7 @@ html, body {
 /* Intro content */
 .intro h1 {
   font-family: 'Tangerine', cursive;
-  font-size: 140px;
+  font-size: 140px; /* Desktop uchun kattaroq */
   color: #6e7f6b;
   margin-bottom: 6px;
   line-height: 1;
@@ -149,7 +149,7 @@ section {
 
 .time-box .num {
   font-family: 'Great Vibes', cursive;
-  font-size: 92px;
+  font-size: 92px; /* Desktop uchun katta o'lcham */
   color: #6e8b6e;
   line-height: 1;
   padding: 30px; /* Ichki bo'shliq */
@@ -224,9 +224,8 @@ section {
 /* -------- Responsive -------- */
 /* -------- Mobile (max-width: 768px) uchun dizayn -------- */
 @media (max-width: 768px) {
-  /* Intro Section */
   .intro h1 {
-    font-size: 80px; /* H1 fontni yanada kichiklashtirish */
+    font-size: 80px; /* Kichikroq font */
   }
 
   .intro h2 {
@@ -237,7 +236,6 @@ section {
     font-size: 14px; /* Kichikroq */
   }
 
-  /* Countdown timer */
   .countdown {
     display: flex;
     gap: 12px;
@@ -264,6 +262,8 @@ section {
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 85px; /* Raqamlar doirasi o'lchamini kichraytirish */
+    height: 85px; /* Raqamlar doirasi o'lchamini kichraytirish */
   }
 
   .time-box .label {
@@ -278,7 +278,6 @@ section {
     font-size: 20px; /* Title va footerni kichikroq qilish */
   }
 
-  /* Map container */
   .map-container {
     width: 92%;
     height: 60%;

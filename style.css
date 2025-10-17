@@ -145,6 +145,7 @@ section {
   align-items: center;
   justify-content: flex-start;
   min-width: 120px; /* Kattaroq kenglik (desktop) */
+  text-align: center;
 }
 
 .time-box .num {
@@ -227,7 +228,6 @@ section {
 /* -------- Mobile (max-width: 768px) uchun dizayn -------- */
 @media (max-width: 768px) {
   .countdown {
-    display: flex;
     gap: 12px;
     align-items: center;
     justify-content: center;
@@ -235,37 +235,23 @@ section {
   }
 
   .time-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
     min-width: 70px; /* Kichikroq kenglik (mobil) */
     margin: 10px;
   }
 
   .time-box .num {
-    font-family: 'Great Vibes', cursive;
     font-size: 50px; /* Kichikroq font o'lchami */
-    padding: 18px; /* Kamroq padding */
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    width: 85px; /* Kichikroq doira o'lchami */
-    height: 85px; /* Kichikroq doira o'lchami */
+    padding: 18px;
+    width: 85px;
+    height: 85px;
   }
 
   .time-box .label {
-    font-family: 'Playfair Display', serif;
     font-size: 14px; /* Kichikroq etiket */
-    color: #6e8b6e;
-    margin-top: 6px;
-    line-height: 1;
   }
 
   .count-title, .count-footer {
-    font-size: 20px; /* Kichikroq title va footer */
+    font-size: 20px;
   }
 
   .map-container {
@@ -275,7 +261,6 @@ section {
     border-radius: 20px;
   }
 
-  /* Mobil holatda intro control pastroqda */
   .intro-controls {
     top: 75%; /* Ko'proq pastga tushirish */
   }
@@ -284,7 +269,6 @@ section {
 /* -------- Extra Mobile (max-width: 420px) uchun dizayn -------- */
 @media (max-width: 420px) {
   .countdown {
-    display: flex;
     gap: 8px;
     align-items: center;
     justify-content: center;
@@ -292,40 +276,26 @@ section {
   }
 
   .time-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    min-width: 60px; /* Mobil uchun yanada kichikroq kenglik */
+    min-width: 60px;
   }
 
   .time-box .num {
-    font-family: 'Great Vibes', cursive;
-    font-size: 10px; /* Kichikroq font */
-    padding: 12px; /* Kamroq padding */
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    width: 30px; /* Doira yanada kichikroq */
-    height: 30px; /* Doira yanada kichikroq */
+    font-size: 10px;
+    padding: 12px;
+    width: 30px;
+    height: 30px;
   }
 
   .time-box .label {
-    font-family: 'Playfair Display', serif;
-    font-size: 12px; /* Kichikroq etiket */
-    color: #6e8b6e;
-    margin-top: 6px;
-    line-height: 1;
+    font-size: 12px;
   }
 
   .count-title, .count-footer {
-    font-size: 18px; /* Yanada kichikroq font */
+    font-size: 18px;
   }
 
   .intro-controls {
     gap: 10px;
-    top: 80%; /* Pastroqqa tushirish */
+    top: 80%;
   }
 }

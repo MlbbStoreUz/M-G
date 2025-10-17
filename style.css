@@ -1,0 +1,279 @@
+/* Global reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'Poppins', sans-serif; overflow: hidden; background: #fff; }
+button { cursor: pointer; }
+
+/* INTRO */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  transition: opacity 0.6s ease;
+  opacity: 1;
+}
+
+.intro.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro .intro-controls {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 1300;
+}
+
+.intro h1 {
+  font-family: 'Tangerine', cursive;
+  font-size: 140px;
+  color: #6e7f6b;
+  margin-bottom: 6px;
+  line-height: 1;
+  text-align: center;
+}
+
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: #6e7f6b;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.intro .cta {
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: none;
+  background: #728570;
+  color: #fff;
+  font-size: 18px;
+  transition: transform 0.15s ease;
+}
+
+.intro .cta:active { transform: scale(0.98); }
+
+/* Controls */
+.lang-btn, .audio-btn {
+  background: #fff;
+  border: 1px solid rgba(114, 133, 112, 0.5);
+  color: rgba(114, 133, 112, 1);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.lang-btn.active, .audio-btn.active {
+  background: rgba(114, 133, 112, 1);
+  color: #fff;
+  border-color: #fff;
+}
+
+.audio-btn .material-icons {
+  font-size: 18px; /* Kattaroq ikonalar */
+  line-height: 1;
+  transform: translateY(1px);
+}
+
+/* MAIN */
+.wrapper {
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.sections {
+  height: 100%;
+  transition: transform 0.8s ease;
+}
+
+section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Timer */
+.countdown {
+  display: flex;
+  gap: 8px;  /* Dastlabki o'lchamni kengaytirish */
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 90px; /* O'lchamni kengaytirish */
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.time-box .num {
+  font-family: 'Great Vibes', cursive;
+  font-size: 56px;
+  color: #6e8b6e;
+  line-height: 1;
+}
+
+.time-box .label {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;  /* Etiketkalarni biroz kattalashtirdik */
+  color: #6e8b6e;
+  margin-top: 2px;
+  line-height: 1;
+}
+
+.count-title {
+  font-family: 'Great Vibes', cursive;
+  color: #6e8b6e;
+  font-size: 32px;  /* Kattaroq bo'lishi uchun */
+  text-align: center;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+
+.count-footer {
+  font-family: 'Great Vibes', cursive;
+  color: #6e8b6e;
+  font-size: 28px;
+  text-align: center;
+  margin-top: 12px;
+  letter-spacing: 1px;
+}
+
+/* Map container */
+.map-container {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72%;
+  height: 52%;
+  border-radius: 40px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 8px solid rgba(255, 255, 255, 0.18);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+.main-controls {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1100;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  display: none;
+}
+
+/* Mobile responsive design */
+@media (max-width: 768px) {
+  /* Intro */
+  .intro h1 {
+    font-size: 92px; /* Kichikroq h1 */
+  }
+
+  .intro h2 {
+    font-size: 16px; /* Kichikroq h2 */
+  }
+
+  .intro .cta {
+    font-size: 16px;
+    padding: 10px 22px;
+  }
+
+  .intro .intro-controls {
+    top: 12px;
+    right: 12px;
+  }
+
+  .main-controls {
+    top: 12px;
+    right: 12px;
+  }
+
+  /* Countdown */
+  .countdown {
+    gap: 10px;
+  }
+
+  .time-box {
+    min-width: 70px;
+    margin: 10px;
+  }
+
+  .time-box .num {
+    font-size: 48px; /* Kichikroq raqamlar */
+    padding: 18px;
+    width: 80px;
+    height: 80px;
+  }
+
+  .time-box .label {
+    font-size: 16px;
+  }
+
+  .count-title, .count-footer {
+    font-size: 20px;
+  }
+
+  /* Map container */
+  .map-container {
+    width: 92%;
+    height: 60%;
+    bottom: 16%;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  /* Intro */
+  .intro h1 {
+    font-size: 72px; /* Kichikroq h1 */
+  }
+
+  /* Countdown */
+  .time-box .num {
+    font-size: 40px;
+  }
+
+  .time-box .label {
+    font-size: 12px; /* Kichikroq label */
+  }
+
+  .count-title, .count-footer {
+    font-size: 16px;
+  }
+
+  .intro .cta {
+    font-size: 14px;
+    padding: 8px 18px;
+  }
+}

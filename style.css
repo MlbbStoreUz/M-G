@@ -190,11 +190,10 @@ section {
 }
 
 /* Mobile responsive design */
-@media (max-width: 768px) {
-  /* Background image for mobile */
+@media (max-width: 1024px) {  /* O'rta o'lchamli ekranlar uchun qo'shimcha qoida */
   section {
-    background-size: cover; /* To'liq ekran bo'ylab fon rasmiga moslashtirish */
-    background-position: center; /* Rasmni markazga joylashtirish */
+    background-size: cover;
+    background-position: center;
   }
 
   .map-container {
@@ -215,7 +214,7 @@ section {
   }
 
   .time-box .num {
-    font-size: 48px; /* Kichikroq raqamlar */
+    font-size: 48px;
     padding: 18px;
     width: 80px;
     height: 80px;
@@ -230,16 +229,7 @@ section {
   }
 }
 
-/* Mobile background image */
-@media (max-width: 768px) {
-  section {
-    background-image: url('path/to/your/mobile-background.jpg');
-    background-size: cover; /* Rasmni to'liq ekranga sig'dirish */
-    background-position: center; /* Rasmni markazga joylashtirish */
-  }
-}
-
-/* For very small screens (under 420px) */
+/* Mobile version for very small screens */
 @media (max-width: 420px) {
   /* Intro */
   .intro h1 {
@@ -252,7 +242,7 @@ section {
   }
 
   .time-box .label {
-    font-size: 12px; /* Kichikroq label */
+    font-size: 12px;
   }
 
   .count-title, .count-footer {
@@ -269,7 +259,6 @@ section {
     background-position: center;
   }
 
-  /* Map container */
   .map-container {
     width: 92%;
     height: 60%;

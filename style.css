@@ -99,8 +99,8 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-size: cover;
-  background-position: center;
+  background-size: cover; /* To'liq ekran bo'ylab fon rasmiga moslashtirish */
+  background-position: center; /* Rasmni markazga joylashtirish */
   position: relative;
 }
 
@@ -120,7 +120,6 @@ section {
   justify-content: flex-start;
   min-width: 90px; /* O'lchamni kengaytirish */
   padding: 10px 14px;
- 
 }
 
 .time-box .num {
@@ -191,73 +190,90 @@ section {
 }
 
 /* Mobile responsive design */
-/* Mobile responsive design for Timer */
 @media (max-width: 768px) {
+  /* Background image for mobile */
+  section {
+    background-size: cover; /* To'liq ekran bo'ylab fon rasmiga moslashtirish */
+    background-position: center; /* Rasmni markazga joylashtirish */
+  }
+
+  .map-container {
+    width: 92%;
+    height: 60%;
+    bottom: 16%;
+    border-radius: 20px;
+  }
+
   /* Countdown */
   .countdown {
-    gap: 8px;  /* Gapni biroz kichikroq qilish */
-    flex-direction: row; /* Raqamlarni bir qatorda joylashtirish */
-    justify-content: center; /* O'rtada joylashtirish */
+    gap: 8px;
   }
 
   .time-box {
-    min-width: 70px;  /* Kichikroq width */
-    padding: 8px 12px; /* Raqamning atrofidagi bo'shliqni kichikroq qilish */
-    margin: 6px; /* Marginni biroz kichikroq qilish */
+    min-width: 70px;
+    margin: 10px;
   }
 
   .time-box .num {
-    font-size: 36px; /* Kichikroq raqamlar */
-    color: #6e8b6e;
-    line-height: 1.1;
+    font-size: 48px; /* Kichikroq raqamlar */
+    padding: 18px;
+    width: 80px;
+    height: 80px;
   }
 
   .time-box .label {
-    font-size: 14px;  /* Kichikroq label */
-    color: #6e8b6e;
-    margin-top: 4px;
-  }
-
-  .count-title {
-    font-size: 24px;  /* Kichikroq va o'qilishi osonroq qilish */
-    text-align: center;
-    margin-bottom: 10px;
-    letter-spacing: 0.5px;
-  }
-
-  .count-footer {
-    font-size: 18px; /* Kichikroq footer */
-    text-align: center;
-    margin-top: 10px;
-    letter-spacing: 0.5px;
-  }
-}
-
-@media (max-width: 420px) {
-  /* Countdown */
-  .countdown {
-    flex-direction: column;  /* Vertikal tarzda joylashtirish */
-    align-items: center;  /* O'rtada joylashtirish */
-  }
-
-  .time-box {
-    min-width: 60px;  /* Kichikroq width */
-    margin: 4px;  /* Marginni yana ham kamaytirish */
-    padding: 6px 10px;  /* Paddingni kichikroq qilish */
-  }
-
-  .time-box .num {
-    font-size: 32px; /* Raqamlar yanada kichikroq bo'ladi */
-    padding: 12px;
-    width: 60px;  /* Kichikroq va simmetrik qilish */
-    height: 60px;  /* Yuqoridagi o'lchamga moslashtirish */
-  }
-
-  .time-box .label {
-    font-size: 12px;  /* Etiketkani kichikroq qilish */
+    font-size: 16px;
   }
 
   .count-title, .count-footer {
-    font-size: 16px;  /* Kattalikni kichikroq qilish */
+    font-size: 20px;
+  }
+}
+
+/* Mobile background image */
+@media (max-width: 768px) {
+  section {
+    background-image: url('path/to/your/mobile-background.jpg');
+    background-size: cover; /* Rasmni to'liq ekranga sig'dirish */
+    background-position: center; /* Rasmni markazga joylashtirish */
+  }
+}
+
+/* For very small screens (under 420px) */
+@media (max-width: 420px) {
+  /* Intro */
+  .intro h1 {
+    font-size: 72px; /* Kichikroq h1 */
+  }
+
+  /* Countdown */
+  .time-box .num {
+    font-size: 40px;
+  }
+
+  .time-box .label {
+    font-size: 12px; /* Kichikroq label */
+  }
+
+  .count-title, .count-footer {
+    font-size: 16px;
+  }
+
+  .intro .cta {
+    font-size: 14px;
+    padding: 8px 18px;
+  }
+
+  section {
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Map container */
+  .map-container {
+    width: 92%;
+    height: 60%;
+    bottom: 16%;
+    border-radius: 20px;
   }
 }

@@ -1,73 +1,44 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M & G Wedding</title>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tangerine:wght@700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taklifnoma</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
+<main class="stage">
+  <div class="surface"></div>
+  <div class="scene">
+    <div class="envelope closed" id="envelope">
+      <div class="back-panel"></div>
+      <div class="flap left" id="leftFlap"></div>
+      <div class="flap right" id="rightFlap"></div>
 
-  <!-- INTRO -->
-  <div class="intro" id="intro">
-    <div class="intro-controls">
-      <div class="language-audio">
-        <button class="lang-btn active" data-lang="uz">UZ</button>
-        <button class="lang-btn" data-lang="ru">RU</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="audio-btn" id="introAudioBtn"><span class="material-icons" id="introAudioIcon">volume_up</span></button>
+      <div class="bow">
+        <div class="ribbon"></div>
+        <button id="openBtn" class="open-btn">Ochish</button>
+      </div>
+
+      <div class="card-wrapper" id="cardWrapper">
+        <article class="card front">
+          <div class="card-content">
+            <div class="monogram">M & G</div>
+            <h1 class="title">Sizni nikohga taklif qilamiz</h1>
+            <p class="meta">2025‑09‑15 · 18:00 · Santini Restorani</p>
+          </div>
+        </article>
+        <article class="card back">
+          <div class="card-content">
+            <h2>Detallar</h2>
+            <p class="back-text">Marosim: 18:00 — Qabul: 19:30 — Tel: +998 90 123 45 67</p>
+          </div>
+        </article>
       </div>
     </div>
-    <h1 id="introTitle">M &amp; G</h1>
-    <h2 id="introSub">Nikoh to‘yi taklifnomasi</h2>
-    <button class="cta" id="openInvite">Taklifnomani ochish</button>
   </div>
-
-  <!-- MAIN CONTROLS -->
-  <div class="main-controls" id="mainControls">
-    <div class="language-audio">
-      <button class="lang-btn active" data-lang="uz">UZ</button>
-      <button class="lang-btn" data-lang="ru">RU</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-      <button class="audio-btn" id="audioBtn"><span class="material-icons" id="mainAudioIcon">volume_up</span></button>
-    </div>
-  </div>
-
-  <!-- SECTIONS -->
-  <div class="wrapper">
-    <div class="sections" id="sections">
-      <section id="s1"></section>
-      <section id="s2">
-        <div>
-          <div class="count-title" id="countTitle">Bizning muhim kunimizgacha</div>
-          <div class="countdown" id="countdownBox">
-            <div class="time-box"><div class="num" id="days">0</div><div class="label" id="lbl-days">Kun</div></div>
-            <div class="time-box"><div class="num" id="hours">0</div><div class="label" id="lbl-hours">Soat</div></div>
-            <div class="time-box"><div class="num" id="minutes">0</div><div class="label" id="lbl-minutes">Daqiqa</div></div>
-            <div class="time-box"><div class="num" id="seconds">0</div><div class="label" id="lbl-seconds">Soniya</div></div>
-          </div>
-          <div class="count-footer" id="countFooter">Qoldi.</div>
-        </div>
-      </section>
-      <section id="s3"></section>
-      <section id="s4">
-        <div class="map-container">
-          <iframe
-            title="Wedding location map - Santini Restaurant"
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2994.8230708741503!2d69.30075654232787!3d41.35619925324081!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38aef35bcf9e1e1f%3A0xb14834e1af288ceb!2sSantini%20bar%20%26%20terrace!5e0!3m2!1sru!2s!4v1759728895559!5m2!1sru!2s"
-            allowfullscreen="" loading="lazy"></iframe>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <audio id="bgAudio" src="audio/song.mp3" loop></audio>
-  <script src="script.js"></script>
+</main>
+<script src="script.js"></script>
 </body>
 </html>

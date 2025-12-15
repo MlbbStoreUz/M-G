@@ -271,14 +271,14 @@ body {
    ========================= */
 @media (max-width: 767px) {
   :root {
-    --env-w-mobile: 320px;
-    --env-h-mobile: 600px;
-    --card-w: 90%;
-    --card-h: 110%;
-    --monogram-font-size: 40px;
-    --title-font-size: 18px;
-    --meta-font-size: 14px;
-    --help-font-size: 12px;
+    --env-w-mobile: 280px;   /* Mobil uchun kenglikni kichraytirish */
+    --env-h-mobile: 500px;   /* Mobil uchun balandlikni kichraytirish */
+    --card-w: 85%;           /* Karta kengligini biroz kichraytirish */
+    --card-h: 110%;          /* Karta balandligini biroz kichraytirish */
+    --monogram-font-size: 36px; /* Monogramning shriftini kichraytirish */
+    --title-font-size: 16px;    /* Sarlavha shriftini kichraytirish */
+    --meta-font-size: 12px;     /* Meta ma'lumotlarning shriftini kichraytirish */
+    --help-font-size: 10px;     /* Yordam ma'lumotining shriftini kichraytirish */
   }
 
   /* Surface */
@@ -325,8 +325,8 @@ body {
   }
 
   .ribbon {
-    width: 80px;
-    height: 20px;
+    width: 70px;  /* Ribbonning uzunligini kamaytirish */
+    height: 18px;
     border-radius: 15px;
     background: linear-gradient(90deg, #fff, #fafafa);
     border: 1px solid rgba(0, 0, 0, 0.04);
@@ -334,7 +334,7 @@ body {
   }
 
   .open-btn {
-    padding: 6px 14px;
+    padding: 6px 12px;
     border-radius: 20px;
     background: linear-gradient(180deg, #fff, #fbfbfb);
     border: 1px solid rgba(0, 0, 0, 0.06);
@@ -347,9 +347,9 @@ body {
 
   /* Card Wrapper & Cards */
   .card-wrapper {
-    width: 90%;
+    width: 85%;
     height: 100%;
-    transform: translate(-50%, -50%) scale(0.8);
+    transform: translate(-50%, -50%) scale(0.85);
     opacity: 0;
     pointer-events: none;
     transition: transform 0.6s ease, opacity 0.5s ease;
@@ -365,23 +365,14 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px;
-    backface-visibility: hidden;
-    transform-style: preserve-3d;
-    transition: transform 0.6s ease, opacity 0.6s ease;
-  }
-
-  .card.back { transform: rotateY(180deg); opacity: 0; }
-
-  .card-content {
-    text-align: center;
+    padding: 12px; /* Kichikroq bo'lishi uchun */
   }
 
   .monogram {
     font-family: 'Playfair Display', serif;
     font-size: var(--monogram-font-size);
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .title {
@@ -404,66 +395,9 @@ body {
 
   /* Flip hint (↺) */
   .flip-hint {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 16px;
-    color: #999;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-
-  .envelope.open .card.front .flip-hint {
-    opacity: 1;
-  }
-
-  .envelope.flip .card.back .flip-hint {
-    opacity: 1;
-  }
-
-  /* Envelope States */
-  .envelope.open .bow {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .envelope.open .card-wrapper {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  .envelope.open .flap.left {
-    transform: translateX(-6%) rotateY(-120deg);
-    opacity: 0.98;
-  }
-
-  .envelope.open .flap.right {
-    transform: translateX(6%) rotateY(120deg);
-    opacity: 0.98;
-  }
-
-  .envelope.revealed .inner-close {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .envelope.flip .card.front {
-    transform: rotateY(180deg);
-    opacity: 0;
-  }
-
-  .envelope.flip .card.back {
-    transform: rotateY(0deg);
-    opacity: 1;
-  }
-
-  .envelope.flip .flip-hint {
-    opacity: 0;
+    font-size: 14px; /* Flip belgisi uchun kichikroq shrift */
   }
 }
 /* =========================
-   End of styles.css
+   End of Styles
    ========================= */

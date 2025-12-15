@@ -267,3 +267,77 @@ body {
 .envelope.flip .card.front { transform: rotateY(180deg) scale(1); opacity:0; }
 .envelope.flip .card.back { transform: rotateY(0deg) scale(1); opacity:1; }
 .envelope.flip .flip-hint { opacity:0; }
+
+/* =========================
+   Mobile Styles (responsive)
+   ========================= */
+@media (max-width: 520px) {
+
+  /* Envelope o‘lchami */
+  .envelope {
+    width: 360px;
+    height: 480px;
+  }
+
+  /* Flaps */
+  .flap.left, .flap.right {
+    border-radius: 10px;
+  }
+
+  /* Bow / Ribbon / Open button */
+  .bow {
+    gap: 8px;
+  }
+
+  .ribbon {
+    width: 100px;
+    height: 28px;
+  }
+
+  .open-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  /* Card wrapper */
+  .card-wrapper {
+    width: 90%;     /* container kichrayadi */
+    height: 120%;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+
+  /* Card o‘zgarishlar */
+  .card {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .monogram {
+    font-size: 48px; /* kichikroq */
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .meta {
+    font-size: 14px;
+  }
+
+  .help {
+    font-size: 12px;
+  }
+
+  /* Flip hint */
+  .flip-hint {
+    font-size: 16px;
+    bottom: 8px;
+  }
+
+  /* Inner close button */
+  .inner-close {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+}

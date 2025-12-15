@@ -1,44 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taklifnoma</title>
-<link rel="stylesheet" href="styles.css">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taklifnoma — Mobile</title>
+  <link rel="stylesheet" href="mobile.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<main class="stage">
-  <div class="surface"></div>
-  <div class="scene">
-    <div class="envelope closed" id="envelope">
-      <div class="back-panel"></div>
-      <div class="flap left" id="leftFlap"></div>
-      <div class="flap right" id="rightFlap"></div>
+  <!-- Til almashish tugmalari -->
+  <header class="header">
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+    </div>
+  </header>
 
+  <!-- Orqa fon -->
+  <div class="surface" aria-hidden="true"></div>
+
+  <!-- Sahifa markazi -->
+  <main class="scene">
+    <div class="envelope closed" id="envelope" tabindex="0">
+      <div class="back-panel"></div>
+
+      <!-- Chap va o'ng flap -->
+      <div class="flap left" id="leftFlap">
+        <div class="flap-inner">
+          <button class="inner-close left-close" id="leftClose">✕</button>
+        </div>
+      </div>
+      <div class="flap right" id="rightFlap">
+        <div class="flap-inner">
+          <button class="inner-close right-close" id="rightClose">✕</button>
+        </div>
+      </div>
+
+      <!-- Bow / Ochish tugmasi -->
       <div class="bow">
         <div class="ribbon"></div>
         <button id="openBtn" class="open-btn">Ochish</button>
       </div>
 
+      <!-- Card wrapper -->
       <div class="card-wrapper" id="cardWrapper">
-        <article class="card front">
+        <!-- Front Card -->
+        <article class="card front" id="frontCard">
           <div class="card-content">
-            <div class="monogram">M & G</div>
-            <h1 class="title">Sizni nikohga taklif qilamiz</h1>
-            <p class="meta">2025‑09‑15 · 18:00 · Santini Restorani</p>
+            <div class="monogram" id="monogram">M & G</div>
+            <h1 class="title" id="title">Sizni nikohga taklif qilamiz</h1>
+            <p class="meta" id="meta">2025‑09‑15 · 18:00 · Santini Restorani</p>
+            <p class="help" id="helpText">Taklifnoma ustiga bosing — old/orqa almashtirish.</p>
           </div>
+          <div class="flip-hint" id="flipHint">↺</div>
         </article>
-        <article class="card back">
+
+        <!-- Back Card -->
+        <article class="card back" id="backCard">
           <div class="card-content">
-            <h2>Detallar</h2>
-            <p class="back-text">Marosim: 18:00 — Qabul: 19:30 — Tel: +998 90 123 45 67</p>
+            <h2 id="detailsTitle">Detallar</h2>
+            <p id="backText">Marosim: 18:00 — Qabul: 19:30 — Tel: +998 90 123 45 67</p>
           </div>
+          <div class="flip-hint" id="flipHintBack">↺</div>
         </article>
       </div>
     </div>
-  </div>
-</main>
-<script src="script.js"></script>
+  </main>
+
+  <!-- Rotate hint -->
+  <div id="rotateHint" class="rotate-hint">📱 Telefonni yon tomonga aylantiring</div>
+
+  <script src="mobile.js"></script>
 </body>
 </html>

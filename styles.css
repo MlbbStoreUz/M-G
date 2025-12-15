@@ -1,0 +1,269 @@
+/* =========================
+   Root Variables
+   ========================= */
+:root {
+  --bg: #fefefe;
+  --surface: #fafafa;
+  --accent: #6b7a6f;
+  --card: #fff;
+  --muted: #6b6f76;
+
+  --env-w-desktop: 560px;
+  --env-h-desktop: 680px;
+  --env-w-mobile: 360px;
+  --env-h-mobile: 760px;
+
+  --radius: 20px;
+  --shadow-strong: 0 44px 140px rgba(10,12,15,0.14);
+
+  --card-w: 90%;
+  --card-h: 130%;
+}
+
+/* =========================
+   Global Styles
+   ========================= */
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: var(--bg);
+  color: #111;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   Header - Til almashish
+   ========================= */
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 10px;
+}
+
+.lang-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lang-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+
+/* =========================
+   Surface
+   ========================= */
+.surface {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--surface);
+}
+
+/* =========================
+   Scene
+   ========================= */
+.scene {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+}
+
+/* =========================
+   Envelope Styles
+   ========================= */
+.envelope {
+  width: var(--env-w-desktop);
+  height: var(--env-h-desktop);
+  position: relative;
+  perspective: 1800px;
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+  transition: all 0.5s ease;
+  box-shadow: var(--shadow-strong);
+}
+
+@media(max-width:520px){
+  .envelope { width: var(--env-w-mobile); height: var(--env-h-mobile); }
+}
+
+/* Back panel */
+.back-panel {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,#fff,#f0f0f0);
+  border-radius: calc(var(--radius)-2px);
+}
+
+/* Flaps */
+.flap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease, opacity 0.4s ease;
+  z-index: 40;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.flap.left { left:0; transform-origin:left center; display:flex; justify-content:flex-end; align-items:center; }
+.flap.right { right:0; transform-origin:right center; display:flex; justify-content:flex-start; align-items:center; }
+
+.flap-inner { position: relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; z-index:60; }
+
+.inner-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.98);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+/* Bow / Ribbon */
+.bow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.ribbon {
+  width: 140px;
+  height: 34px;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#fff,#fafaf8);
+  border:1px solid rgba(0,0,0,0.04);
+  box-shadow:0 8px 24px rgba(0,0,0,0.06);
+}
+
+.open-btn {
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: linear-gradient(180deg,#fff,#fbfbfb);
+  border:1px solid rgba(0,0,0,0.06);
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--accent);
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   Card Wrapper & Cards
+   ========================= */
+.card-wrapper {
+  position: absolute;
+  top:50%;
+  left:50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  transform: translate(-50%,-50%) scale(0.9);
+  opacity:0;
+  pointer-events:none;
+  transition: transform 0.6s ease, opacity 0.5s ease;
+}
+
+.card {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-strong);
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.card.back { transform: rotateY(180deg); opacity:0; }
+
+.card-content { text-align:center; }
+
+.monogram { font-family:'Playfair Display',serif; font-size:60px; font-weight:700; margin-bottom:10px; }
+.title { font-size:24px; font-weight:700; margin:8px 0; }
+.meta { font-size:16px; color:#666; margin:4px 0; }
+.help { font-size:14px; color:#999; margin-top:10px; }
+
+/* Flip hint faqat ↺ belgisi card pastida */
+.flip-hint {
+  position: absolute;
+  bottom: 10px;        /* card pastida */
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  color: #999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Front card flip hint */
+.envelope.open .card.front .flip-hint {
+  opacity: 1;
+}
+
+/* Back card flip hint */
+.envelope.flip .card.back .flip-hint {
+  opacity: 1;
+}
+
+
+
+/* Envelope States */
+.envelope.open .bow { opacity:0; pointer-events:none; }
+.envelope.open .card-wrapper { opacity:1; pointer-events:auto; transform: translate(-50%,-50%) scale(1); }
+.envelope.open .flap.left { transform: translateX(-6%) rotateY(-120deg); opacity:0.98; }
+.envelope.open .flap.right { transform: translateX(6%) rotateY(120deg); opacity:0.98; }
+.envelope.revealed .inner-close { opacity:1; pointer-events:auto; }
+.envelope.flip .card.front { transform: rotateY(180deg) scale(1); opacity:0; }
+.envelope.flip .card.back { transform: rotateY(0deg) scale(1); opacity:1; }
+.envelope.flip .flip-hint { opacity:0; }

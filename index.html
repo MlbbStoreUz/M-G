@@ -2,9 +2,10 @@
 <html lang="uz">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Taklifnoma — Mobile</title>
-  <link rel="stylesheet" href="mobile.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taklifnoma — Muqova (final)</title>
+  <!-- CSS faylini ulaymiz -->
+  <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -23,9 +24,10 @@
   <!-- Sahifa markazi -->
   <main class="scene">
     <div class="envelope closed" id="envelope" tabindex="0">
+      <!-- Orqa panel -->
       <div class="back-panel"></div>
 
-      <!-- Chap va o'ng flap -->
+      <!-- Chap va o'ng muqova qismi -->
       <div class="flap left" id="leftFlap">
         <div class="flap-inner">
           <button class="inner-close left-close" id="leftClose">✕</button>
@@ -68,9 +70,7 @@
     </div>
   </main>
 
-  <!-- Rotate hint -->
-  <div id="rotateHint" class="rotate-hint">📱 Telefonni yon tomonga aylantiring</div>
-
-  <script src="mobile.js"></script>
+  <!-- JS faylini ulaymiz -->
+  <script src="script.js"></script>
 </body>
 </html>

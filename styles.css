@@ -11,7 +11,7 @@
   --env-w-desktop: 560px;
   --env-h-desktop: 680px;
   --env-w-mobile: 360px;
-  --env-h-mobile: 760px;
+  --env-h-mobile: 520px; /* Mobil uchun muqovaning bo'yini qisqartirish */
 
   --radius: 20px;
   --shadow-strong: 0 44px 140px rgba(10,12,15,0.14);
@@ -38,40 +38,6 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-
-/* =========================
-   Header - Til almashish
-   ========================= */
-.header {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  padding: 10px;
-  position: fixed;
-  top: 0;
-  right: 0;
-  z-index: 1000;
-}
-
-.lang-switch {
-  display: flex;
-  gap: 10px;
-}
-
-.lang-btn {
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  background: #fff;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.lang-btn.active {
-  background: var(--accent);
-  color: #fff;
-  border: none;
 }
 
 /* =========================
@@ -272,7 +238,7 @@ body {
 @media (max-width: 767px) {
   :root {
     --env-w-mobile: 280px;   /* Mobil uchun kenglikni kichraytirish */
-    --env-h-mobile: 500px;   /* Mobil uchun balandlikni kichraytirish */
+    --env-h-mobile: 520px;   /* Mobil uchun muqovaning bo'yini kichraytirish */
     --card-w: 85%;           /* Karta kengligini biroz kichraytirish */
     --card-h: 110%;          /* Karta balandligini biroz kichraytirish */
     --monogram-font-size: 36px; /* Monogramning shriftini kichraytirish */
@@ -398,6 +364,3 @@ body {
     font-size: 14px; /* Flip belgisi uchun kichikroq shrift */
   }
 }
-/* =========================
-   End of Styles
-   ========================= */

@@ -13,38 +13,52 @@
 
 <body>
 
-    <div class="scene">
-        <div class="gatefold-container" id="gatefold">
+    <!-- Unified Floating Controls -->
+    <div class="floating-controls">
+        <div class="unified-control-bar">
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="uz">UZ</button>
+                <button class="lang-btn" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <div class="control-divider"></div>
+            <button id="musicToggle" class="music-btn muted">
+                <span class="music-icon">🔇</span>
+            </button>
+        </div>
+    </div>
 
+    <div class="scene">
+        <div class="gatefold-container" id="invitationContainer">
             <!-- Interior Background -->
             <div class="interior-depth">
                 <div class="interior-back"></div>
-            </div>
 
-            <!-- Flippable Invitation Card (Moved out for better 3D interaction) -->
-            <div class="invitation-card" id="invitationCard">
-                <div class="card-face card-front">
-                    <div class="card-content">
-                        <h2 class="floral-title">To'y Taklifnomasi</h2>
-                        <div class="floral-divider"></div>
-                        <p class="names">M & G</p>
-                        <p class="date">15-SENTYABR, 2026</p>
-                        <div class="click-hint">Batafsil ma'lumot uchun bosing</div>
+                <!-- Flippable Invitation Card -->
+                <div class="invitation-card" id="invitationCard">
+                    <div class="card-face card-front">
+                        <div class="card-content">
+                            <h2 class="floral-title" data-i18n="title">To'y Taklifnomasi</h2>
+                            <div class="floral-divider"></div>
+                            <p class="names">M & G</p>
+                            <p class="date" data-i18n="date">15-SENTYABR, 2026</p>
+                            <p class="click-hint" data-i18n="flip-hint">Aylantirish uchun bosing</p>
+                        </div>
                     </div>
-                </div>
-                <div class="card-face card-back">
-                    <div class="card-content">
-                        <h3>Manzil</h3>
-                        <p>Toshkent shahri, Navoiy ko'chasi</p>
-                        <p>"Baxt Qasri" restorani</p>
-                        <div class="floral-divider"></div>
-                        <p>Sizni kutib qolamiz!</p>
+                    <div class="card-face card-back">
+                        <div class="card-content">
+                            <h3 data-i18n="location-title">Manzil</h3>
+                            <div class="floral-divider"></div>
+                            <p data-i18n="location-name">"Oqshom" To'yxonasi</p>
+                            <p data-i18n="address">Toshkent shahri, Yunusobod tumani</p>
+                            <p style="margin-top: 15px; font-weight: 600;" data-i18n="time">Soat 18:00 da</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Left Gate -->
-            <div class="gate left" id="leftGate">
+            <div class="gate left">
                 <div class="gate-front">
                     <div class="laser-cut-pattern"></div>
                     <div class="wax-seal-half left"></div>
@@ -55,7 +69,7 @@
             </div>
 
             <!-- Right Gate -->
-            <div class="gate right" id="rightGate">
+            <div class="gate right">
                 <div class="gate-front">
                     <div class="laser-cut-pattern"></div>
                     <div class="wax-seal-half right"></div>
@@ -64,9 +78,13 @@
                     <div class="laser-cut-pattern"></div>
                 </div>
             </div>
-
         </div>
     </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
 
     <script src="script.js"></script>
 </body>

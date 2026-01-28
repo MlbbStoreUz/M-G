@@ -1,26 +1,66 @@
-# 🕊️ Elegant Animated Wedding Invitation
+# 💍 Elegant Wedding Invitation | Premium 3D Web Experience
 
-A luxurious, interactive digital wedding invitation featuring a 3D gatefold opening animation, a flippable 3D card, and a seamless wax seal design.
+Ushbu loyiha zamonaviy web-texnologiyalar (HTML5, CSS3, Vanilla JS) yordamida yaratilgan, yuqori darajadagi interaktiv va premium dizaynli 3D to'y taklifnomasidir. Loyiha "Sage Green & Floral" mavzusida ishlab chiqilgan bo'lib, har bir detal mukammal visual uyg'unlikka ega.
 
-## ✨ Features
-- **3D Gatefold Animation**: Realistic central opening.
-- **Flippable Card**: Interactive 3D invitation card with detailed event information.
-- **Mobile Responsive**: Optimised for all screen sizes from mobile to desktop.
-- **Elegant Theme**: Sage Green & Floral aesthetics with high-definition vector ornaments.
-- **Restricted Interaction**: Secure open/close model via the central seal.
+---
 
-## 🚀 Deployment
-This project is ready to be deployed on **Netlify**, **Vercel**, or **GitHub Pages**.
+## 📂 Loyiha Topologiyasi (File Structure)
 
-### How to deploy on Netlify:
-1. Push this code to a **GitHub** repository.
-2. Sign in to [Netlify](https://www.netlify.com/).
-3. Click "Add new site" -> "Import an existing project".
-4. Select your GitHub repository.
-5. Click "Deploy site".
+```text
+InvitationProject/
+├── assets/                  # Vizual va audio resurslar
+│   ├── bg.jpg               # Asosiy fon (Textured background)
+│   ├── uzuk.png             # Muhrdagi oltin uzuk rasmi (Transparency: Yes)
+│   ├── filigree-pattern.png # Lazer-kesim naqshlari (Gate patterns)
+│   └── music.mp3            # Fandagi musiqa (Loop: Yes)
+├── index.html               # Semantik HTML5 strukturasi
+├── style.css                # Komponentlarga bo'lingan CSS3 (Modern UI)
+├── script.js                # Interaktivlik va mahalliylashtirish logikasi
+└── README.md                # Loyiha hujjatlari
+```
 
-## 🛠️ Built With
-- HTML5
-- CSS3 (Vanilla CSS, 3D Transforms)
-- JavaScript (Vanilla JS)
-- Google Fonts (Great Vibes, Cormorant Garamond)
+---
+
+## 🎨 Dizayn Texnologiyalari (Design Tokens)
+
+Loyihada **"Nafislik va Sifat"** tamoyiliga tayanib, quyidagi ranglar palitrasi ishlatilgan:
+- **Sage Green (#a7b89d)**: Asosiy urg'u beruvchi rang.
+- **Seal Color (#8a9a7e)**: Mum muhr rangining asosi.
+- **Interior Bg (#d2d7d0)**: Ichki fonning premium soyasi.
+- **Typography**: 
+  - `Cormorant Garamond`: Klassik va rasmiy matnlar uchun.
+  - `Great Vibes`: Kelin va kuyov ismlari uchun (Elegant cursives).
+
+---
+
+## 🛠 Texnik Xususiyatlar (Engine)
+
+### 1. 3D Animatsiyalar (CSS3 Transforms)
+- **Gatefold Interaction**: `perspective` va `rotateY` yordamida muqova qanotlarining realistik ochilishi.
+- **Glassmorphism**: Boshqaruv paneli uchun `backdrop-filter: blur(15px)` effekti.
+- **Laser-Cut Simulation**: `filter: sepia() saturate()` yordamida PNG naqshlarni metall/oltin ko'rinishiga keltirish.
+
+### 2. Funksionallik (JavaScript)
+- **Multi-tilda qo'llab-quvvatlash**: UZ, RU, EN tillari uchun `data-i18n` atributli tizim.
+- **Audio Management**: Brauzer cheklovlarini hisobga olgan holda foydalanuvchi birinchi marta bosganda avtomatik musiqani boshlash.
+- **Responsive Engine**: `vmin` va `min()` funksiyalari orqali istalgan mobil qurilmada (iPhone/Android) proportsional masshtablash.
+
+---
+
+## 🚀 O'rnatish va Ishga Tushirish
+
+1. Ushbu loyihani kompyuteringizga yuklab oling.
+2. `assets/` papkasiga kerakli barcha media fayllarni (PNG, MP3, JPG) joylashtiring.
+3. `index.html` faylini istalgan brauzerda (Chrome, Safari, Edge) oching.
+4. **Deploy**: Loyihani Netlify yoki Vercel-ga yuklash uchun shunchaki asosiy papkani platformaga tashlang.
+
+---
+
+## 💡 AI va Dasturchilar uchun Eslatma
+Agar loyihani noldan qayta qurmoqchi bo'lsangiz:
+- `gatefold-container` CSS-da `transform-style: preserve-3d` bo'lishi shart.
+- Naqshlarning simmetriyasini ta'minlash uchun `gate-back` qismidagi `.laser-cut-pattern` ni `scaleX(-1)` qiling.
+- Musiqa tugmasi uchun `requestAnimationFrame` yoki animatsiyali barlar visual feedbackni yaxshilaydi.
+
+---
+*Ushbu loyiha muhabbat va professional mahorat bilan tayyorlandi.* 💍✨

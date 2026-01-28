@@ -4,60 +4,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Invitation</title>
+    <title>To'y Taklifnomasi | Wedding Invitation</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Google Shriftlari -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600;700&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- Unified Floating Controls -->
+    <!-- 1. Boshqaruv Tugmalari (Til va Musiqa) -->
     <div class="floating-controls">
         <div class="unified-control-bar">
+            <!-- Til Tanlash -->
             <div class="language-switcher">
-                <button class="lang-btn active" data-lang="uz">UZ</button>
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="uz">UZ</button>
                 <button class="lang-btn" data-lang="ru">RU</button>
-                <button class="lang-btn" data-lang="en">EN</button>
+
             </div>
+
             <div class="control-divider"></div>
+
+            <!-- Musiqa Boshqaruvi -->
             <button id="musicToggle" class="music-btn muted">
+                <div class="music-bars">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
                 <span class="music-icon">🔇</span>
             </button>
         </div>
     </div>
 
-    <div class="scene">
+    <!-- 2. Asosiy 3D Sahna -->
+    <main class="scene">
         <div class="gatefold-container" id="invitationContainer">
-            <!-- Interior Background -->
+
+            <!-- Ichki qatlam va Taklifnoma Qog'ozi -->
             <div class="interior-depth">
                 <div class="interior-back"></div>
 
-                <!-- Flippable Invitation Card -->
+                <!-- Flippable Taklifnoma Card -->
                 <div class="invitation-card" id="invitationCard">
+                    <!-- Old Tomon -->
                     <div class="card-face card-front">
-                        <div class="card-content">
-                            <h2 class="floral-title" data-i18n="title">To'y Taklifnomasi</h2>
-                            <div class="floral-divider"></div>
-                            <p class="names">M & G</p>
-                            <p class="date" data-i18n="date">15-SENTYABR, 2026</p>
+                        <div class="arched-content">
+                            <!-- Gulchambar va Ismlar -->
+                            <div class="wreath-container">
+                                <div class="wreath-names">M & M</div>
+                            </div>
+
+                            <div class="bismillah" data-i18n="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+                            <p class="greeting" data-i18n="greeting">Assalomu alaykum!</p>
+
+                            <p class="invite-text" data-i18n="invite-text">Sizni nikoh to'yimizga taklif etamiz.</p>
+
+                            <!-- Maxsus Sana Bo'limi -->
+                            <div class="date-box-system">
+                                <div class="day-name" data-i18n="day-name">SESHANBA</div>
+                                <div class="main-day">
+                                    <span class="day-number">15</span>
+                                    <span class="month-name" data-i18n="month-name">SENTYABR</span>
+                                </div>
+                                <div class="time-value">18:00</div>
+                            </div>
+
                             <p class="click-hint" data-i18n="flip-hint">Aylantirish uchun bosing</p>
                         </div>
                     </div>
+                    <!-- Orqa Tomon -->
                     <div class="card-face card-back">
-                        <div class="card-content">
-                            <h3 data-i18n="location-title">Manzil</h3>
+                        <div class="arched-content">
+                            <h3 class="interior-title" data-i18n="location-title">Manzil</h3>
                             <div class="floral-divider"></div>
-                            <p data-i18n="location-name">"Oqshom" To'yxonasi</p>
-                            <p data-i18n="address">Toshkent shahri, Yunusobod tumani</p>
-                            <p style="margin-top: 15px; font-weight: 600;" data-i18n="time">Soat 18:00 da</p>
+                            <p class="location-name" data-i18n="location-name">"Oqshom" To'yxonasi</p>
+                            <p class="address" data-i18n="address">Toshkent shahri, Yunusobod tumani</p>
+                            <p class="time-footer" data-i18n="time">Soat 18:00 da</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Left Gate -->
+            <!-- Muqova Qanotlari (Gates) -->
+            <!-- Chap Qanot -->
             <div class="gate left">
                 <div class="gate-front">
                     <div class="laser-cut-pattern"></div>
@@ -68,7 +101,7 @@
                 </div>
             </div>
 
-            <!-- Right Gate -->
+            <!-- O'ng Qanot -->
             <div class="gate right">
                 <div class="gate-front">
                     <div class="laser-cut-pattern"></div>
@@ -78,10 +111,11 @@
                     <div class="laser-cut-pattern"></div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- Background Music -->
+        </div>
+    </main>
+
+    <!-- 3. Multimedia va Skriptlar -->
     <audio id="bgMusic" loop>
         <source src="assets/music.mp3" type="audio/mpeg">
     </audio>

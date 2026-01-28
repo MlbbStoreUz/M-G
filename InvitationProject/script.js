@@ -1,10 +1,14 @@
+/**
+ * Wedding Invitation - Asosiy Logika
+ * Barcha interaktiv harakatlar va mahalliylashtirishni boshqaradi.
+ */
 document.addEventListener('DOMContentLoaded', () => {
-    // --- Elements ---
+
+    // --- 1. Elementlarni tanlab olish ---
     const invitationContainer = document.getElementById('invitationContainer');
     const invitationCard = document.getElementById('invitationCard');
     const gates = document.querySelectorAll('.gate');
     const sealHalves = document.querySelectorAll('.wax-seal-half');
-
     const bgMusic = document.getElementById('bgMusic');
     const musicToggle = document.getElementById('musicToggle');
     const langBtns = document.querySelectorAll('.lang-btn');
@@ -12,52 +16,69 @@ document.addEventListener('DOMContentLoaded', () => {
     let isOpen = false;
     let isMusicPlaying = false;
 
-    // --- Translations Data ---
+    // --- 2. Tarjimalar bazasi (UZ, RU, EN) ---
     const translations = {
         uz: {
-            "title": "To'y Taklifnomasi",
-            "date": "15-SENTYABR, 2026",
-            "flip-hint": "Aylantirish uchun bosing",
-            "location-title": "Manzil",
-            "location-name": "\"Oqshom\" To'yxonasi",
-            "address": "Toshkent shahri, Yunusobod tumani",
-            "time": "Soat 18:00 da"
+            "guest-title": "Hurmatli mehmonimiz!",
+            "main-text": `Sizni bizning nikoh to‘yimizga taklif etishdan mamnunmiz.
+Allohning amri va Payg‘ambarimiz sollallohu alayhi vasallam sunnatlariga muvofiq
+hayot yo‘limizni birga boshlab, go‘zal bir oila qurmoqdamiz.
+
+Ushbu muqaddas kunimizda Sizning duolar va ezgu tilaklaringiz
+bilan ishtirokingiz biz uchun ulkan baxtdir.
+
+Sizni kutib qolamiz!`,
+
+            "date": "15-sentyabr, 2026",
+            "flip-hint": "Aylantirish uchun bosing"
         },
+
         ru: {
-            "title": "Свадебное Приглашение",
-            "date": "15 СЕНТЯБРЯ, 2026",
-            "flip-hint": "Нажмите, чтобы перевернуть",
-            "location-title": "Место встречи",
-            "location-name": "Торжественный зал \"Окшом\"",
-            "address": "город Ташкент, Юнусабадский район",
-            "time": "В 18:00 часов"
+            "guest-title": "Уважаемый гость!",
+            "main-text": `Мы рады пригласить вас на нашу свадьбу.
+Вместе мы начинаем новый жизненный путь и строим прекрасную семью.
+
+Ваше участие в этот священный день с молитвами и добрыми пожеланиями
+— огромное счастье для нас.
+
+Ждём вас!`,
+
+            "date": "15 сентября, 2026",
+            "flip-hint": "Нажмите, чтобы перевернуть"
         },
+
         en: {
-            "title": "Wedding Invitation",
-            "date": "SEPTEMBER 15, 2026",
-            "flip-hint": "Click to flip card",
-            "location-title": "Location",
-            "location-name": "\"Oqshom\" Wedding Hall",
-            "address": "Tashkent City, Yunusobod District",
-            "time": "At 6:00 PM"
+            "guest-title": "Dear Guest!",
+            "main-text": `We are happy to invite you to our wedding.
+Together we begin a new journey in life and build a beautiful family.
+
+Your presence on this special day with prayers and kind wishes
+means a great deal to us.
+
+We look forward to seeing you!`,
+
+            "date": "September 15, 2026",
+            "flip-hint": "Click to flip"
         }
     };
 
-    // --- Localization Logic ---
+
+    // --- 3. Tilni boshqarish funksiyasi ---
     const setLanguage = (lang) => {
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (translations[lang][key]) {
+            if (translations[lang] && translations[lang][key]) {
                 el.innerText = translations[lang][key];
             }
         });
 
-        // Update active button state
+        // Faol tugmani belgilash
         langBtns.forEach(btn => {
             btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
         });
     };
 
+    // Til tugmalariga hodisa biriktirish
     langBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -65,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Audio Logic ---
+    // --- 4. Musiqa boshqaruvi ---
     const toggleMusic = () => {
         const musicIcon = musicToggle.querySelector('.music-icon');
         if (isMusicPlaying) {
@@ -75,8 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             bgMusic.play().then(() => {
                 musicToggle.classList.remove('muted');
-                musicIcon.innerText = '🔊';
-            }).catch(e => console.log("Audio play blocked", e));
+            }).catch(() => { /* Avtomatik ijro cheklangan bo'lishi mumkin */ });
         }
         isMusicPlaying = !isMusicPlaying;
     };
@@ -86,24 +106,21 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleMusic();
     });
 
-    // Handle initial audio play (browsers require interaction)
+    // Brauzer qoidasi bo'yicha foydalanuvchi birinchi marta bosganda musiqani boshlash
     const startAudioOnce = () => {
         if (!isMusicPlaying) {
             bgMusic.play().then(() => {
                 isMusicPlaying = true;
                 musicToggle.classList.remove('muted');
-                musicToggle.querySelector('.music-icon').innerText = '🔊';
-            }).catch(() => {
-                // Keep icon muted if play fails
-            });
+            }).catch(() => { });
         }
         document.removeEventListener('click', startAudioOnce);
     };
     document.addEventListener('click', startAudioOnce);
 
-    // --- Invitation Interaction Logic ---
+    // --- 5. Taklifnoma interaktiv harakatlari ---
 
-    // Open: ONLY via Seal
+    // Muhr orqali ochish
     sealHalves.forEach(half => {
         half.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -114,13 +131,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Flip: When clicking the card
+    // Taklifnoma varag'ini aylantirish
     invitationCard.addEventListener('click', (e) => {
         e.stopPropagation();
         invitationCard.classList.toggle('flipped');
     });
 
-    // Close: When clicking the gates (from inside)
+    // Ichkaridan muqovani yopish
     gates.forEach(gate => {
         gate.addEventListener('click', (e) => {
             if (isOpen) {

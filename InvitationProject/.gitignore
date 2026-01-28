@@ -1,14 +1,25 @@
-# Standard ignore files
+# --- OS & System Files ---
 .DS_Store
 Thumbs.db
 *.log
 
-# IDE files
+# --- IDE & Editors ---
 .vscode/
 .idea/
 .gemini/
+*.swp
+*.swo
 
-# Project specific
+# --- Build & Dependencies ---
 node_modules/
 dist/
 build/
+
+# --- Logs ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Environment & Assets ---
+.env
+# assets/music.mp3 # Uncomment if you want to keep audio private

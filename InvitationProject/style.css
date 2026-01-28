@@ -450,11 +450,43 @@ body {
     font-size: 1.1rem;
 }
 
-/* Ensure scene fits the viewport */
+/* --- Professional Mobile Scaling --- */
+
+@media (max-width: 600px) {
+    .gatefold-container {
+        /* Proportional scaling preserves the desktop layout perfectly on mobile */
+        transform: scale(0.75);
+    }
+
+    /* Adjust 3D popping effect for the smaller scale */
+    .gatefold-container.open .invitation-card {
+        transform: translate(-50%, -50%) translateZ(120px) scale(1.05);
+    }
+
+    .gatefold-container.open .invitation-card.flipped {
+        transform: translate(-50%, -50%) translateZ(120px) scale(1.05) rotateY(180deg);
+    }
+}
+
+@media (max-width: 400px) {
+    .gatefold-container {
+        transform: scale(0.68);
+    }
+}
+
+@media (max-width: 350px) {
+    .gatefold-container {
+        transform: scale(0.6);
+    }
+}
+
+/* Base Scene Layout */
 .scene {
     width: 100vw;
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
+    /* Prevent scrollbars when scaling */
 }

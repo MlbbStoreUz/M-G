@@ -1,0 +1,14 @@
+# Standard ignore files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE files
+.vscode/
+.idea/
+.gemini/
+
+# Project specific
+node_modules/
+dist/
+build/

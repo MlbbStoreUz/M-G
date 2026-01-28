@@ -1,0 +1,497 @@
+:root {
+    --bg-main: #f2f4f1;
+    /* Soft Light Mist */
+    --gate-color: #ffffff;
+    /* Pure White Canvas */
+    --accent-sage: #a7b89d;
+    /* Elegant Sage Green */
+    --seal-color: #8a9a7e;
+    /* Deep Olive Sage */
+    --text-dark: #3d473b;
+    /* Charcoal Forest */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--bg-main);
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+}
+
+
+
+.scene {
+    perspective: 2000px;
+}
+
+.gatefold-container {
+    width: 450px;
+    height: 600px;
+    position: relative;
+    transform-style: preserve-3d;
+    box-shadow: 0 30px 80px rgba(61, 71, 59, 0.08);
+    border-radius: 8px;
+    /* Softened corners */
+}
+
+.interior-depth {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--gate-color);
+    z-index: 1;
+    box-shadow: inset 0 0 100px rgba(167, 184, 157, 0.05);
+    border-radius: 8px;
+    /* Matches container */
+}
+
+.interior-back {
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(var(--accent-sage) 0.5px, transparent 0.5px),
+        linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8));
+    background-size: 40px 40px, 100% 100%;
+    opacity: 0.2;
+}
+
+.gate {
+    position: absolute;
+    top: 0;
+    width: 50.1%;
+    /* Subtle overlap for perfect closure */
+    height: 100%;
+    z-index: 10;
+    transition: transform 1.8s cubic-bezier(0.2, 1, 0.3, 1);
+    transform-style: preserve-3d;
+    cursor: default;
+    /* Not clickable by default */
+}
+
+.gate.left {
+    left: 0;
+    transform-origin: left;
+}
+
+.gate.right {
+    right: 0;
+    transform-origin: right;
+}
+
+.gate-front,
+.gate-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.gate-front {
+    z-index: 2;
+    background: var(--gate-color);
+    border: 1px solid rgba(167, 184, 157, 0.15);
+}
+
+.gate.left .gate-front {
+    border-right: 1.5px solid rgba(167, 184, 157, 0.3);
+    /* Visible separation line */
+    border-radius: 8px 0 0 8px;
+}
+
+.gate.right .gate-front {
+    border-left: 1.5px solid rgba(167, 184, 157, 0.3);
+    /* Visible separation line */
+    border-radius: 0 8px 8px 0;
+}
+
+.gate-back {
+    transform: rotateY(180deg);
+    background: #fff;
+    box-shadow: inset 0 0 50px rgba(167, 184, 157, 0.03);
+    border-radius: inherit;
+    /* Inherits from gate shape */
+}
+
+.gatefold-container.open .gate.left {
+    transform: rotateY(-150deg);
+}
+
+.gatefold-container.open .gate.right {
+    transform: rotateY(150deg);
+}
+
+/* Wax Seal - Seamless, Textless & Ornamental */
+.wax-seal-half {
+    position: absolute;
+    top: 50%;
+    width: 48px;
+    height: 96px;
+    background: var(--seal-color);
+    /* Soft Gradient Texture */
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 70%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+    z-index: 20;
+    transform: translateY(-50%);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    /* Clickable button to open */
+    border: none;
+    /* Remove borders that might show a join line */
+}
+
+/* When open, allow clicking the gates to close */
+.gatefold-container.open .gate {
+    cursor: pointer;
+}
+
+/* Dashed inner circle ornament - perfected join */
+.wax-seal-half::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 80px;
+    height: 80px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+/* Outer ring removed as requested */
+/* Only the rings image will remain */
+
+/* Wedding Rings - Centered inside dashed circle */
+.wax-seal-half::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 35px;
+    /* Half of 70px */
+    height: 70px;
+    background-image: url('assets/uzuk.png');
+    background-size: 70px 70px;
+    background-repeat: no-repeat;
+    transform: translateY(-50%);
+    opacity: 1;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.wax-seal-half.left {
+    right: -0.5px;
+    /* Slight overlap to hide the gate's vertical line */
+    border-radius: 48px 0 0 48px;
+}
+
+.wax-seal-half.left::before {
+    right: -40px;
+    /* Centered on the 80px circle */
+}
+
+.wax-seal-half.left::after {
+    right: -35px;
+    /* Centered on the 70px image */
+    background-position: left center;
+}
+
+.wax-seal-half.right {
+    left: -0.5px;
+    /* Slight overlap to hide the gate's vertical line */
+    border-radius: 0 48px 48px 0;
+}
+
+.wax-seal-half.right::before {
+    left: -40px;
+    /* Centered on the 80px circle */
+}
+
+.wax-seal-half.right::after {
+    left: -35px;
+    /* Centered on the 70px image */
+    background-position: right center;
+}
+
+/* Filigree Pattern - Soft Sage/Olive Filters */
+.laser-cut-pattern {
+    position: absolute;
+    top: -5%;
+    bottom: -5%;
+    width: 100%;
+    z-index: 3;
+    pointer-events: none;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.95;
+    /* Specific color: #cad4be (Pale Sage Green) */
+    filter:
+        sepia(0.2) hue-rotate(50deg) brightness(1.2) saturate(0.4) contrast(1) drop-shadow(2px 3px 6px rgba(186, 196, 174, 0.2));
+    transition: all 1.2s ease;
+}
+
+.left .laser-cut-pattern {
+    left: 0;
+    background-image: url('assets/filigree-pattern.png');
+    background-position: left center;
+}
+
+.right .laser-cut-pattern {
+    right: 0;
+    background-image: url('assets/filigree-pattern.png');
+    background-position: right center;
+    transform: scaleX(-1);
+}
+
+.gate:hover .laser-cut-pattern {
+    opacity: 1;
+    filter:
+        sepia(0.3) hue-rotate(55deg) brightness(1) saturate(0.7) contrast(1.2) drop-shadow(3px 4px 10px rgba(138, 154, 126, 0.3));
+}
+
+/* Internal patterns (on the back of the gates) */
+.gate-back .laser-cut-pattern {
+    /* Since gate-back is already rotated 180deg, we mirror the pattern to match the hinge alignment */
+    transform: scaleX(-1);
+    opacity: 0.8;
+    /* Slightly softer on the inside */
+}
+
+.right .gate-back .laser-cut-pattern {
+    /* Right gate-back already has scaleX(-1) from parent .right, so we negate it or adjust accordingly */
+    transform: scaleX(1);
+}
+
+/* Invitation Card Inside - Flippable & Emerging */
+.invitation-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Start small and very deep inside */
+    transform: translate(-50%, -50%) scale(0.4) translateZ(-400px);
+    width: 80%;
+    height: 80%;
+    z-index: 50;
+    /* Higher than gates (10) and seal (20) */
+    transform-style: preserve-3d;
+    transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Bouncy popping effect */
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gatefold-container.open .invitation-card {
+    /* Pops out to a balanced large size */
+    transform: translate(-50%, -50%) translateZ(200px) scale(1.05);
+    width: 85%;
+    height: 90%;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 100;
+    /* Ensure it stays above everything when open */
+}
+
+/* Subtle feedback when hovering the card */
+.gatefold-container.open .invitation-card:hover {
+    transform: translate(-50%, -50%) translateZ(210px) scale(1.08);
+}
+
+.gatefold-container.open .invitation-card.flipped {
+    /* Specificity fix: Must override the open state transform */
+    transform: translate(-50%, -50%) translateZ(200px) scale(1.05) rotateY(180deg);
+}
+
+.gatefold-container.open .invitation-card.flipped:hover {
+    transform: translate(-50%, -50%) translateZ(210px) scale(1.08) rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.1),
+        0 5px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(167, 184, 157, 0.1);
+}
+
+.card-front {
+    z-index: 2;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+/* Card Content Styling */
+.card-content {
+    border: 1px solid rgba(167, 184, 157, 0.15);
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top left, transparent 30px, rgba(167, 184, 157, 0.03) 31px) top left,
+        radial-gradient(circle at top right, transparent 30px, rgba(167, 184, 157, 0.03) 31px) top right,
+        radial-gradient(circle at bottom left, transparent 30px, rgba(167, 184, 157, 0.03) 31px) bottom left,
+        radial-gradient(circle at bottom right, transparent 30px, rgba(167, 184, 157, 0.03) 31px) bottom right;
+    background-size: 50% 50%;
+    background-repeat: no-repeat;
+}
+
+.floral-title {
+    font-size: 1.8rem;
+    color: var(--seal-color);
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+
+.floral-divider {
+    width: 80px;
+    height: 1px;
+    background: var(--accent-sage);
+    margin: 25px 0;
+    position: relative;
+    opacity: 0.5;
+}
+
+.floral-divider::after {
+    content: '✵';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 0 10px;
+    color: var(--accent-sage);
+    font-size: 1.2rem;
+}
+
+.names {
+    font-size: 2.8rem;
+    font-family: 'Great Vibes', cursive;
+    color: var(--text-dark);
+    margin: 10px 0;
+}
+
+.date {
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--accent-sage);
+    text-transform: uppercase;
+}
+
+.click-hint {
+    margin-top: 40px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #bbb;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0.4;
+    }
+}
+
+.card-back h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: var(--seal-color);
+    margin-bottom: 20px;
+}
+
+.card-back p {
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+/* --- Mobile Responsiveness --- */
+
+/* For Small Tablets and Large Phones (e.g., iPhone Pro Max) */
+@media (max-width: 500px) {
+    .gatefold-container {
+        width: 340px;
+        height: 500px;
+    }
+
+    .names {
+        font-size: 2.2rem;
+    }
+
+    .floral-title {
+        font-size: 1.5rem;
+    }
+
+    .date {
+        font-size: 0.9rem;
+    }
+
+    /* Adjust 3D popping distance so it doesn't clip on small screens */
+    .gatefold-container.open .invitation-card {
+        transform: translate(-50%, -50%) translateZ(100px) scale(1.05);
+    }
+
+    .gatefold-container.open .invitation-card.flipped {
+        transform: translate(-50%, -50%) translateZ(100px) scale(1.05) rotateY(180deg);
+    }
+}
+
+/* For Extra Small Phones (e.g., iPhone SE) */
+@media (max-width: 360px) {
+    .gatefold-container {
+        width: 300px;
+        height: 450px;
+    }
+
+    .names {
+        font-size: 2rem;
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+
+    .card-face {
+        padding: 20px;
+    }
+}
+
+/* Ensure scene fits the viewport */
+.scene {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

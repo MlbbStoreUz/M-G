@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="scene">
+        <div class="gatefold-container" id="gatefold">
+
+            <!-- Interior Background -->
+            <div class="interior-depth">
+                <div class="interior-back"></div>
+            </div>
+
+            <!-- Flippable Invitation Card (Moved out for better 3D interaction) -->
+            <div class="invitation-card" id="invitationCard">
+                <div class="card-face card-front">
+                    <div class="card-content">
+                        <h2 class="floral-title">To'y Taklifnomasi</h2>
+                        <div class="floral-divider"></div>
+                        <p class="names">M & G</p>
+                        <p class="date">15-SENTYABR, 2026</p>
+                        <div class="click-hint">Batafsil ma'lumot uchun bosing</div>
+                    </div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-content">
+                        <h3>Manzil</h3>
+                        <p>Toshkent shahri, Navoiy ko'chasi</p>
+                        <p>"Baxt Qasri" restorani</p>
+                        <div class="floral-divider"></div>
+                        <p>Sizni kutib qolamiz!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left Gate -->
+            <div class="gate left" id="leftGate">
+                <div class="gate-front">
+                    <div class="laser-cut-pattern"></div>
+                    <div class="wax-seal-half left"></div>
+                </div>
+                <div class="gate-back">
+                    <div class="laser-cut-pattern"></div>
+                </div>
+            </div>
+
+            <!-- Right Gate -->
+            <div class="gate right" id="rightGate">
+                <div class="gate-front">
+                    <div class="laser-cut-pattern"></div>
+                    <div class="wax-seal-half right"></div>
+                </div>
+                <div class="gate-back">
+                    <div class="laser-cut-pattern"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

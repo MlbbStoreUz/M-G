@@ -7,28 +7,72 @@
     <title>To'y Taklifnomasi | Wedding Invitation</title>
     <link rel="stylesheet" href="style.css">
 
-    <!-- Google Shriftlari -->
+    <!-- 
+        GOOGLE SHRIFTLARI (FONTS)
+        Yangi shriftlar (Ideal to'y uslubi):
+        1. Italianno (Bosh harflar uchun - Nafis)
+        2. Marcellus (Sana va Hafta kunlari uchun - Klassik)
+        3. Playfair Display (Sarlavhalar va Sana soni uchun)
+        4. Cormorant Garamond (Asosiy matn uchun)
+    -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Italianno&family=Marcellus&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
+    <!-- 
+        LANGING OVERLAY (TIL TANLASH OYNASI)
+        Saytga birinchi kirganda blur fon bilan chiqadi.
+    -->
+    <div id="intro-overlay" class="intro-overlay">
+        <!-- Rings will be generated here by JS into this container -->
+        <div id="rings-container" class="rings-container"></div>
 
-    <!-- 1. Boshqaruv Tugmalari (Til va Musiqa) -->
+        <div class="intro-modal">
+            <div class="intro-modal-header">
+                <div class="intro-modal-ornament"></div>
+                <h2 class="intro-title">Wedding Invitation</h2>
+                <p class="intro-subtitle" id="intro-subtitle">Marhamat, tilni tanlang</p>
+            </div>
+
+            <div class="intro-langs">
+                <button class="intro-lang-btn" data-lang="uz">
+                    <span class="btn-label">UZB</span>
+                </button>
+                <button class="intro-lang-btn" data-lang="ru">
+                    <span class="btn-label">RUS</span>
+                </button>
+                <button class="intro-lang-btn" data-lang="en">
+                    <span class="btn-label">ENG</span>
+                </button>
+            </div>
+
+            <div class="intro-modal-footer">
+                <div class="intro-modal-ornament bottom"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+        1. BOSHQARUV TUGMALARI (CONTROL BAR)
+        Bu qism ekraning o'ng yuqori qismida turadi.
+        - Tilni o'zgartirish (EN, UZ, RU)
+        - Musiqani yoqish/o'chirish
+    -->
     <div class="floating-controls">
         <div class="unified-control-bar">
-            <!-- Til Tanlash -->
+            <!-- Til Tanlash Tugmalari -->
             <div class="language-switcher">
+                <!-- data-lang="en" -> script.js dagi 'en' obyektini yuklaydi -->
                 <button class="lang-btn active" data-lang="en">EN</button>
                 <button class="lang-btn" data-lang="uz">UZ</button>
                 <button class="lang-btn" data-lang="ru">RU</button>
-
             </div>
 
             <div class="control-divider"></div>
 
-            <!-- Musiqa Boshqaruvi -->
+            <!-- Musiqa Tugmasi -->
             <button id="musicToggle" class="music-btn muted">
                 <div class="music-bars">
                     <div class="bar"></div>
@@ -40,60 +84,107 @@
         </div>
     </div>
 
-    <!-- 2. Asosiy 3D Sahna -->
+    <!-- 
+        2. ASOSIY 3D SAHNA (MAIN SCENE)
+        Butun taklifnoma shu yerda joylashgan.
+    -->
     <main class="scene">
         <div class="gatefold-container" id="invitationContainer">
 
-            <!-- Ichki qatlam va Taklifnoma Qog'ozi -->
+            <!-- 
+                ICHKI QATLAM VA TAKLIFNOMA QOG'OZI
+                Bu yerda ochilgandan keyin ko'rinadigan qog'oz joylashgan.
+            -->
             <div class="interior-depth">
                 <div class="interior-back"></div>
 
-                <!-- Flippable Taklifnoma Card -->
+                <!-- O'ZINING TAKLIFNOMA QOG'OZI -->
                 <div class="invitation-card" id="invitationCard">
-                    <!-- Old Tomon -->
+                    <!-- Qog'ozning Oldi Tomoni (Matnlar shu yerda) -->
                     <div class="card-face card-front">
                         <div class="arched-content">
-                            <!-- Gulchambar va Ismlar -->
-                            <div class="wreath-container">
-                                <div class="wreath-names">M & M</div>
-                            </div>
 
-                            <div class="bismillah" data-i18n="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-                            <p class="greeting" data-i18n="greeting">Assalomu alaykum!</p>
-
-                            <p class="invite-text" data-i18n="invite-text">Sizni nikoh to'yimizga taklif etamiz.</p>
-
-                            <!-- Maxsus Sana Bo'limi -->
-                            <div class="date-box-system">
-                                <div class="day-name" data-i18n="day-name">SESHANBA</div>
-                                <div class="main-day">
-                                    <span class="day-number">15</span>
-                                    <span class="month-name" data-i18n="month-name">SENTYABR</span>
+                            <!-- 
+                                TEPADAGI QISM (TOP SECTION)
+                                "M & M" harflari va gulchambar shu yerda.
+                                ID lar orqali script.js dan o'zgaradi.
+                            -->
+                            <div class="top-section">
+                                <div class="wreath-container">
+                                    <div class="wreath-names">
+                                        <span class="initial-1" id="initial1">M</span>
+                                        <span class="amp">&</span>
+                                        <span class="initial-2" id="initial2">M</span>
+                                    </div>
                                 </div>
-                                <div class="time-value">18:00</div>
+                                <!-- Tepadagi Naqsh -->
+                                <div class="ornament-divider top"></div>
                             </div>
 
-                            <p class="click-hint" data-i18n="flip-hint">Aylantirish uchun bosing</p>
+                            <!-- 
+                                O'RTA QISM (MIDDLE SECTION - MATNLAR)
+                                Asosiy matnlar shu yerda.
+                            -->
+                            <div class="middle-section">
+                                <div class="bismillah" data-i18n="bismillah"></div>
+                                <h2 class="greeting-title" data-i18n="greeting"></h2>
+                                <h3 class="dear-guest" data-i18n="dear-guest"></h3>
+                                <p class="invite-text" data-i18n="invite-text"></p>
+                            </div>
+
+                            <!-- 
+                                PASTKI QISM (BOTTOM SECTION)
+                                Chiziq (separator) shu yerda.
+                            -->
+                            <div class="bottom-section">
+                                <p class="closing-text" data-i18n="closing">Sizni kutib qolamiz !</p>
+                                <!-- Pastdagi Naqsh -->
+                                <div class="ornament-divider bottom"></div>
+
+                                <!-- SANA VA VAQT QISMI (YANGI DIZAYN - DYNAMIC) -->
+                                <div class="date-content">
+                                    <!-- Chap: Hafta Kuni -->
+                                    <div class="date-side left">
+                                        <span class="date-label" id="labelDay">KUN</span>
+                                        <span class="date-value" id="weekday"></span>
+                                    </div>
+
+                                    <!-- Markaz: Sana (Kun va Oy) -->
+                                    <div class="date-center">
+                                        <span class="date-day" id="day"></span>
+                                        <span class="date-month" id="month"></span>
+                                    </div>
+
+                                    <!-- O'ng: Vaqt -->
+                                    <div class="date-side right">
+                                        <span class="date-label" id="labelTime">SOAT</span>
+                                        <span class="date-value" id="time"></span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <!-- Orqa Tomon -->
+
+                    <!-- Qog'ozning Orqa Tomoni (Hozircha bo'sh) -->
                     <div class="card-face card-back">
                         <div class="arched-content">
-                            <h3 class="interior-title" data-i18n="location-title">Manzil</h3>
-                            <div class="floral-divider"></div>
-                            <p class="location-name" data-i18n="location-name">"Oqshom" To'yxonasi</p>
-                            <p class="address" data-i18n="address">Toshkent shahri, Yunusobod tumani</p>
-                            <p class="time-footer" data-i18n="time">Soat 18:00 da</p>
+                            <!-- Agar orqa tomonga biror narsa yozmoqchi bo'lsangiz, shu yerga yozish mumkin -->
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Muqova Qanotlari (Gates) -->
+            <!-- 
+                MUQOVA QANOTLARI (GATES)
+                Taklifnomaning ochiladigan eshiklari.
+            -->
+
             <!-- Chap Qanot -->
             <div class="gate left">
                 <div class="gate-front">
+                    <!-- Naqsh (Filigree) -->
                     <div class="laser-cut-pattern"></div>
+                    <!-- Muhrning yarmi -->
                     <div class="wax-seal-half left"></div>
                 </div>
                 <div class="gate-back">
@@ -104,7 +195,9 @@
             <!-- O'ng Qanot -->
             <div class="gate right">
                 <div class="gate-front">
+                    <!-- Naqsh (Filigree) -->
                     <div class="laser-cut-pattern"></div>
+                    <!-- Muhrning yarmi -->
                     <div class="wax-seal-half right"></div>
                 </div>
                 <div class="gate-back">
@@ -115,7 +208,11 @@
         </div>
     </main>
 
-    <!-- 3. Multimedia va Skriptlar -->
+    <!-- 
+        3. MULTIMEDIA
+        Musiqa fayli shu yerda ko'rsatilgan.
+        O'zgartirish uchun 'assets/music.mp3' o'rniga boshqa fayl qo'yish kerak.
+    -->
     <audio id="bgMusic" loop>
         <source src="assets/music.mp3" type="audio/mpeg">
     </audio>

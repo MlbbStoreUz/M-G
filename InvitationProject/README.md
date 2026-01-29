@@ -1,66 +1,53 @@
-# 💍 Elegant Wedding Invitation | Premium 3D Web Experience
+# Wedding Invitation Project
 
-Ushbu loyiha zamonaviy web-texnologiyalar (HTML5, CSS3, Vanilla JS) yordamida yaratilgan, yuqori darajadagi interaktiv va premium dizaynli 3D to'y taklifnomasidir. Loyiha "Sage Green & Floral" mavzusida ishlab chiqilgan bo'lib, har bir detal mukammal visual uyg'unlikka ega.
+A modern, interactive, multilingual wedding invitation web application featuring a 3D gatefold opening animation.
 
----
+## Features
 
-## 📂 Loyiha Topologiyasi (File Structure)
+- **3D Gatefold Animation:** Interactive opening experience with CSS 3D transforms.
+- **Multilingual Support:** Dynamic switching between Uzbek (UZ), Russian (RU), and English (EN).
+- **Centralized Configuration:** Easily update names, dates, and times in a single configuration block.
+- **Dynamic Date Formatting:** Automatically formats dates and weekdays based on the selected language using `Intl.DateTimeFormat`.
+- **Background Music:** Toggleable background music with auto-play handling.
+- **Responsive Design:** Optimized for mobile and desktop screens.
 
-```text
-InvitationProject/
-├── assets/                  # Vizual va audio resurslar
-│   ├── bg.jpg               # Asosiy fon (Textured background)
-│   ├── uzuk.png             # Muhrdagi oltin uzuk rasmi (Transparency: Yes)
-│   ├── filigree-pattern.png # Lazer-kesim naqshlari (Gate patterns)
-│   └── music.mp3            # Fandagi musiqa (Loop: Yes)
-├── index.html               # Semantik HTML5 strukturasi
-├── style.css                # Komponentlarga bo'lingan CSS3 (Modern UI)
-├── script.js                # Interaktivlik va mahalliylashtirish logikasi
-└── README.md                # Loyiha hujjatlari
+## Project Structure
+
+- `index.html`: Main structure (contains IDs for dynamic content).
+- `style.css`: Styles, Layout, and Animations.
+- `script.js`: Configuration, Logic, and Translations.
+- `assets/`: Contains images (`bg.jpg`, `gul.png`, `filigree-pattern.png`) and audio (`music.mp3`).
+
+## 3. Configuration (How to Update)
+
+All main data (names, date, time) is centralized in `script.js`. You do NOT need to edit HTML for these.
+
+Open `script.js` and edit the `weddingConfig` object at the top:
+
+```javascript
+const weddingConfig = {
+    // 1. Couple Initials (Top of card)
+    couple: {
+        first: "M",  // Groom
+        second: "M"  // Bride
+    },
+
+    // 2. Wedding Date (Year, MonthIndex, Day, Hour, Minute)
+    // NOTE: Month is 0-indexed (0=Jan, 9=Oct, 10=Nov)
+    date: new Date(2025, 9, 25, 18, 0), 
+
+    // 3. Default Language
+    defaultLang: 'uz' 
+};
 ```
 
----
+### Changing Texts (Translations)
+To change the greeting or main body text, edit the `translations` object in `script.js`.
 
-## 🎨 Dizayn Texnologiyalari (Design Tokens)
+## Deployment
 
-Loyihada **"Nafislik va Sifat"** tamoyiliga tayanib, quyidagi ranglar palitrasi ishlatilgan:
-- **Sage Green (#a7b89d)**: Asosiy urg'u beruvchi rang.
-- **Seal Color (#8a9a7e)**: Mum muhr rangining asosi.
-- **Interior Bg (#d2d7d0)**: Ichki fonning premium soyasi.
-- **Typography**: 
-  - `Cormorant Garamond`: Klassik va rasmiy matnlar uchun.
-  - `Great Vibes`: Kelin va kuyov ismlari uchun (Elegant cursives).
+Simply upload all files to any static hosting service (GitHub Pages, Vercel, Netlify, or standard web host).
 
----
-
-## 🛠 Texnik Xususiyatlar (Engine)
-
-### 1. 3D Animatsiyalar (CSS3 Transforms)
-- **Gatefold Interaction**: `perspective` va `rotateY` yordamida muqova qanotlarining realistik ochilishi.
-- **Glassmorphism**: Boshqaruv paneli uchun `backdrop-filter: blur(15px)` effekti.
-- **Laser-Cut Simulation**: `filter: sepia() saturate()` yordamida PNG naqshlarni metall/oltin ko'rinishiga keltirish.
-
-### 2. Funksionallik (JavaScript)
-- **Multi-tilda qo'llab-quvvatlash**: UZ, RU, EN tillari uchun `data-i18n` atributli tizim.
-- **Audio Management**: Brauzer cheklovlarini hisobga olgan holda foydalanuvchi birinchi marta bosganda avtomatik musiqani boshlash.
-- **Responsive Engine**: `vmin` va `min()` funksiyalari orqali istalgan mobil qurilmada (iPhone/Android) proportsional masshtablash.
-
----
-
-## 🚀 O'rnatish va Ishga Tushirish
-
-1. Ushbu loyihani kompyuteringizga yuklab oling.
-2. `assets/` papkasiga kerakli barcha media fayllarni (PNG, MP3, JPG) joylashtiring.
-3. `index.html` faylini istalgan brauzerda (Chrome, Safari, Edge) oching.
-4. **Deploy**: Loyihani Netlify yoki Vercel-ga yuklash uchun shunchaki asosiy papkani platformaga tashlang.
-
----
-
-## 💡 AI va Dasturchilar uchun Eslatma
-Agar loyihani noldan qayta qurmoqchi bo'lsangiz:
-- `gatefold-container` CSS-da `transform-style: preserve-3d` bo'lishi shart.
-- Naqshlarning simmetriyasini ta'minlash uchun `gate-back` qismidagi `.laser-cut-pattern` ni `scaleX(-1)` qiling.
-- Musiqa tugmasi uchun `requestAnimationFrame` yoki animatsiyali barlar visual feedbackni yaxshilaydi.
-
----
-*Ushbu loyiha muhabbat va professional mahorat bilan tayyorlandi.* 💍✨
+## Credits
+Fonts: Google Fonts (Great Vibes, Cormorant Garamond, Alice, Pinyon Script).
+Icons: Standard Unicode emojis.

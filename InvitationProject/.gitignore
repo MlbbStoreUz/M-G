@@ -1,25 +1,15 @@
-# --- OS & System Files ---
+# System files
 .DS_Store
 Thumbs.db
-*.log
 
-# --- IDE & Editors ---
+# Node
+node_modules/
+npm-debug.log
+
+# IDE
 .vscode/
 .idea/
-.gemini/
-*.swp
-*.swo
 
-# --- Build & Dependencies ---
-node_modules/
+# Build
 dist/
 build/
-
-# --- Logs ---
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# --- Environment & Assets ---
-.env
-# assets/music.mp3 # Uncomment if you want to keep audio private

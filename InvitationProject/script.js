@@ -1,151 +1,315 @@
 /**
- * Wedding Invitation - Asosiy Logika
- * Barcha interaktiv harakatlar va mahalliylashtirishni boshqaradi.
+ * ----------------------------------------------------------------
+ * TO'Y TAKLIFNOMASI - SKRIPT FAYLI (SCRIPT.JS)
+ * ----------------------------------------------------------------
+ * 
+ * --- SOZLAMALAR (CONFIG) ---
+ * Barcha ma'lumotlarni shu yerdan o'zgartiring. 
+ * Sayt avtomatik ravishda barcha joylarga qo'yib chiqadi.
+ */
+
+const weddingConfig = {
+    // 1. ISMLAR (Bosh harflar) - Tepadagi M & M uchun
+    couple: {
+        first: "M",  // Kuyov (yoki 1-ism)
+        second: "M"  // Kelin (yoki 2-ism)
+    },
+
+    // 2. TO'Y VAQTI (Yil, Oy-0 dan boshlanadi, Kun, Soat, Daqiqa)
+    // Diqqat: Oy 0 dan boshlanadi! (0 = Yanvar, 9 = Oktyabr, 10 = Noyabr)
+    date: new Date(2026, 10, 10, 18, 0), // 2026-yil, 10-Oktyabr (Oy=10), Soat 18:00
+
+    // 3. SAYT TILI (Boshlang'ich til)
+    defaultLang: 'uz'
+};
+
+// --- TARJIMALAR (STATIC TEXTS) ---
+// Sana va ismlardan tashqari o'zgarmas matnlar
+const translations = {
+    uz: {
+        "bismillah": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
+        "greeting": "Assalomu alaykum va rahmatullohi va barakatuhu!",
+        "dear-guest": "Hurmatli mehmonimiz!",
+        "invite-text": `Sizni nikoh to‘yimizga taklif etishdan mamnunmiz. Allohning amri va Payg‘ambarimiz Muhammad (s.a.v.) sunnatlariga muvofiq, hayot yo‘limizni birga boshlash va go‘zal oila qurish arafasidamiz. Ushbu muqaddas kunimizda duolaringiz va ezgu tilaklaringiz bilan ishtirok etishingiz biz uchun ulkan baxtdir.`,
+        "closing": "Sizni kutib qolamiz !",
+        "label-day": "KUN",
+        "label-time": "SOAT"
+    },
+    ru: {
+        "bismillah": "",
+        "greeting": "",
+        "dear-guest": "Уважаемый гость!",
+        "invite-text": `Мы рады пригласить вас на нашу свадьбу. Мы вместе начинаем свой жизненный путь и строим прекрасную семью. Ваше участие в этом священном дне с молитвами и добрыми пожеланиями-огромное счастье для нас.`,
+        "closing": "Ждем вас !",
+        "label-day": "ДЕНЬ",
+        "label-time": "ВРЕМЯ"
+    },
+    en: {
+        "bismillah": "",
+        "greeting": "",
+        "dear-guest": "Our dear guest!",
+        "invite-text": `We are pleased to invite you to our wedding. Starting our life path together, we are building a beautiful family. Your participation in this holy day with prayers and good wishes is a great happiness for us.`,
+        "closing": "We'll wait for you !",
+        "label-day": "DAY",
+        "label-time": "TIME"
+    }
+};
+
+/**
+ * --- ASOSIY MANTIQ (CORE LOGIC) ---
+ * Bu yerga tegish shart emas, barchasi avtomatik ishlaydi.
  */
 document.addEventListener('DOMContentLoaded', () => {
-
-    // --- 1. Elementlarni tanlab olish ---
-    const invitationContainer = document.getElementById('invitationContainer');
-    const invitationCard = document.getElementById('invitationCard');
-    const gates = document.querySelectorAll('.gate');
-    const sealHalves = document.querySelectorAll('.wax-seal-half');
-    const bgMusic = document.getElementById('bgMusic');
-    const musicToggle = document.getElementById('musicToggle');
-    const langBtns = document.querySelectorAll('.lang-btn');
+    // Elementlarni olish
+    const els = {
+        initial1: document.getElementById('initial1'),
+        initial2: document.getElementById('initial2'),
+        weekday: document.getElementById('weekday'),
+        day: document.getElementById('day'),
+        month: document.getElementById('month'),
+        time: document.getElementById('time'),
+        labelDay: document.getElementById('labelDay'),
+        labelTime: document.getElementById('labelTime'),
+        container: document.getElementById('invitationContainer'),
+        card: document.getElementById('invitationCard'),
+        sealHalves: document.querySelectorAll('.wax-seal-half'),
+        gates: document.querySelectorAll('.gate'),
+        musicToggle: document.getElementById('musicToggle'),
+        bgMusic: document.getElementById('bgMusic'),
+        langBtns: document.querySelectorAll('.lang-btn')
+    };
 
     let isOpen = false;
     let isMusicPlaying = false;
 
-    // --- 2. Tarjimalar bazasi (UZ, RU, EN) ---
-    const translations = {
+    // 1. ISMLARNI QO'YISH
+    if (els.initial1) els.initial1.textContent = weddingConfig.couple.first;
+    if (els.initial2) els.initial2.textContent = weddingConfig.couple.second;
+
+    // 2. SANA VA VAQTNI FORMATLASH (MANUAL)
+    const dateLocales = {
         uz: {
-            "guest-title": "Hurmatli mehmonimiz!",
-            "main-text": `Sizni bizning nikoh to‘yimizga taklif etishdan mamnunmiz.
-Allohning amri va Payg‘ambarimiz sollallohu alayhi vasallam sunnatlariga muvofiq
-hayot yo‘limizni birga boshlab, go‘zal bir oila qurmoqdamiz.
-
-Ushbu muqaddas kunimizda Sizning duolar va ezgu tilaklaringiz
-bilan ishtirokingiz biz uchun ulkan baxtdir.
-
-Sizni kutib qolamiz!`,
-
-            "date": "15-sentyabr, 2026",
-            "flip-hint": "Aylantirish uchun bosing"
+            months: ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktyabr", "Noyabr", "Dekabr"],
+            weekdays: ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"]
         },
-
         ru: {
-            "guest-title": "Уважаемый гость!",
-            "main-text": `Мы рады пригласить вас на нашу свадьбу.
-Вместе мы начинаем новый жизненный путь и строим прекрасную семью.
-
-Ваше участие в этот священный день с молитвами и добрыми пожеланиями
-— огромное счастье для нас.
-
-Ждём вас!`,
-
-            "date": "15 сентября, 2026",
-            "flip-hint": "Нажмите, чтобы перевернуть"
+            months: ["Января", "Февраля", "Марта", "Апреля", "Мая", "Июня", "Июля", "Августа", "Сентября", "Октября", "Ноября", "Декабря"],
+            weekdays: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"]
         },
-
         en: {
-            "guest-title": "Dear Guest!",
-            "main-text": `We are happy to invite you to our wedding.
-Together we begin a new journey in life and build a beautiful family.
-
-Your presence on this special day with prayers and kind wishes
-means a great deal to us.
-
-We look forward to seeing you!`,
-
-            "date": "September 15, 2026",
-            "flip-hint": "Click to flip"
+            months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+            weekdays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
         }
     };
 
+    const updateDateTime = (lang) => {
+        const d = weddingConfig.date;
+        const localeData = dateLocales[lang] || dateLocales['uz'];
 
-    // --- 3. Tilni boshqarish funksiyasi ---
+        // Hafta kuni
+        const weekdayName = localeData.weekdays[d.getDay()];
+        if (els.weekday) els.weekday.textContent = weekdayName.toUpperCase();
+
+        // Kun
+        if (els.day) els.day.textContent = d.getDate();
+
+        // Oy
+        const monthName = localeData.months[d.getMonth()];
+        if (els.month) els.month.textContent = monthName.toUpperCase();
+
+        // Vaqt (18:00) - Bu qism standart qolaveradi, chunki raqamlar o'zgarmaydi
+        // Faqat soat va daqiqani chiroyli chiqarish (0 bilan)
+        const hours = String(d.getHours()).padStart(2, '0');
+        const minutes = String(d.getMinutes()).padStart(2, '0');
+        if (els.time) els.time.textContent = `${hours}:${minutes}`;
+    };
+
+    // 3. TARJIMALARNI QO'LLASH
     const setLanguage = (lang) => {
+        const t = translations[lang];
+
+        // 1. Data-i18n elementlari
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (translations[lang] && translations[lang][key]) {
-                el.innerText = translations[lang][key];
+            if (t[key] !== undefined) {
+                if (key === 'invite-text') el.innerText = t[key];
+                else el.textContent = t[key];
             }
         });
 
-        // Faol tugmani belgilash
-        langBtns.forEach(btn => {
+        // 2. Sana va Vaqtni yangilash (lokal bo'yicha)
+        updateDateTime(lang);
+
+        // 3. Label lar (KUN/SAOT)
+        if (els.labelDay && t["label-day"]) els.labelDay.textContent = t["label-day"];
+        if (els.labelTime && t["label-time"]) els.labelTime.textContent = t["label-time"];
+
+        // 4. Tugmalar holati
+        els.langBtns.forEach(btn => {
             btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
         });
+
+        // 5. Body uchun klass qo'shish (CSS da matn hajmini boshqarish uchun)
+        document.body.classList.remove('lang-uz', 'lang-ru', 'lang-en');
+        document.body.classList.add('lang-' + lang);
     };
 
-    // Til tugmalariga hodisa biriktirish
-    langBtns.forEach(btn => {
+    // Dastlabki ishga tushirish
+    setLanguage(weddingConfig.defaultLang);
+
+    // --- INTERAKTIVLIK (Musiqa, Ochilish) ---
+
+    // Til tugmalari
+    els.langBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             setLanguage(btn.getAttribute('data-lang'));
         });
     });
 
-    // --- 4. Musiqa boshqaruvi ---
-    const toggleMusic = () => {
-        const musicIcon = musicToggle.querySelector('.music-icon');
-        if (isMusicPlaying) {
-            bgMusic.pause();
-            musicToggle.classList.add('muted');
-            musicIcon.innerText = '🔇';
+    // Musiqa
+    const updateMusicIcon = (playing) => {
+        const musicIcon = els.musicToggle.querySelector('.music-icon');
+        if (playing) {
+            els.musicToggle.classList.remove('muted');
         } else {
-            bgMusic.play().then(() => {
-                musicToggle.classList.remove('muted');
-            }).catch(() => { /* Avtomatik ijro cheklangan bo'lishi mumkin */ });
+            els.musicToggle.classList.add('muted');
+            musicIcon.innerText = '🔇';
         }
-        isMusicPlaying = !isMusicPlaying;
     };
 
-    musicToggle.addEventListener('click', (e) => {
+    const toggleMusic = () => {
+        if (isMusicPlaying) {
+            els.bgMusic.pause();
+            isMusicPlaying = false;
+            updateMusicIcon(false);
+        } else {
+            els.bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                updateMusicIcon(true);
+            }).catch(console.warn);
+        }
+    };
+
+    els.musicToggle.addEventListener('click', (e) => {
         e.stopPropagation();
         toggleMusic();
     });
 
-    // Brauzer qoidasi bo'yicha foydalanuvchi birinchi marta bosganda musiqani boshlash
+    // Avtomatik musiqa (birinchi klikda)
     const startAudioOnce = () => {
         if (!isMusicPlaying) {
-            bgMusic.play().then(() => {
+            els.bgMusic.play().then(() => {
                 isMusicPlaying = true;
-                musicToggle.classList.remove('muted');
+                updateMusicIcon(true);
+                // Listenerni olib tashlamaymiz, chunki landing overlay ham chaqiradi
             }).catch(() => { });
         }
-        document.removeEventListener('click', startAudioOnce);
     };
     document.addEventListener('click', startAudioOnce);
 
-    // --- 5. Taklifnoma interaktiv harakatlari ---
+    // Taklifnomani ochish
+    const openCard = () => {
+        if (!isOpen) {
+            isOpen = true;
+            els.container.classList.add('open');
+        }
+    };
 
-    // Muhr orqali ochish
-    sealHalves.forEach(half => {
-        half.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (!isOpen) {
-                isOpen = true;
-                invitationContainer.classList.add('open');
-            }
-        });
-    });
+    const closeCard = () => {
+        if (isOpen) {
+            isOpen = false;
+            els.container.classList.remove('open');
+            els.card.classList.remove('flipped');
+        }
+    };
 
-    // Taklifnoma varag'ini aylantirish
-    invitationCard.addEventListener('click', (e) => {
+    els.sealHalves.forEach(half => half.addEventListener('click', (e) => {
         e.stopPropagation();
-        invitationCard.classList.toggle('flipped');
+        openCard();
+    }));
+
+    els.card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        els.card.classList.toggle('flipped');
     });
 
-    // Ichkaridan muqovani yopish
-    gates.forEach(gate => {
-        gate.addEventListener('click', (e) => {
-            if (isOpen) {
-                e.stopPropagation();
-                isOpen = false;
-                invitationContainer.classList.remove('open');
-                invitationCard.classList.remove('flipped');
+    els.gates.forEach(gate => gate.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeCard();
+    }));
+
+    // --- LANDING OVERLAY MANTIQI ---
+    const introOverlay = document.getElementById('intro-overlay');
+    const introBtns = document.querySelectorAll('.intro-lang-btn');
+
+    if (introOverlay && introBtns.length > 0) {
+        // 1. Brauzer tilini aniqlash va yozuvni o'zgartirish
+        const browserLang = navigator.language.split('-')[0]; // masalan: 'uz', 'ru', 'en'
+        const introSubtitle = document.getElementById('intro-subtitle');
+        const introTexts = {
+            uz: "Marhamat, tilni tanlang",
+            ru: "Пожалуйста, выберите язык",
+            en: "Please select a language"
+        };
+        if (introSubtitle) {
+            introSubtitle.textContent = introTexts[browserLang] || introTexts['uz'];
+        }
+
+        // 2. Dinamik uzuklarni yaratish (floating rings - DISTRIBUTED VERSION)
+        const ringsContainer = document.getElementById('rings-container');
+        const createFloatingRings = (count) => {
+            if (!ringsContainer) return;
+            const paths = ['bouncePath1', 'bouncePath2', 'bouncePath3', 'bouncePath4'];
+
+            for (let i = 0; i < count; i++) {
+                const ring = document.createElement('div');
+                ring.className = 'floating-ring';
+
+                // Random o'lcham (150px dan 300px gacha)
+                const size = Math.random() * 150 + 150;
+                ring.style.width = `${size}px`;
+                ring.style.height = `${size}px`;
+
+                // TARQOQ JOYLASHTIRISH: Har birini har xil joydan boshlaymiz
+                const startTop = Math.random() * 80 + 10; // 10% dan 90% gacha
+                const startLeft = Math.random() * 80 + 10;
+                ring.style.top = `${startTop}%`;
+                ring.style.left = `${startLeft}%`;
+                ring.style.marginTop = `-${size / 2}px`;
+                ring.style.marginLeft = `-${size / 2}px`;
+
+                // Tasodifiy yo'nalish (path)
+                const path = paths[Math.floor(Math.random() * paths.length)];
+
+                // Animatsiya davomiyligi va kechikishi
+                const duration = Math.random() * 10 + 20; // Yanada sekinroq (20-30s)
+                const delay = Math.random() * -30;
+                ring.style.animation = `${path} ${duration}s linear infinite`;
+                ring.style.animationDelay = `${delay}s`;
+
+                // Shaffoflik (yanada nozikroq)
+                ring.style.opacity = Math.random() * 0.08 + 0.04;
+
+                ringsContainer.appendChild(ring);
             }
+        };
+        createFloatingRings(12); // Sonini kamaytirdik (ustma-ust tushmasligi uchun)
+
+        introBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const selectedLang = btn.getAttribute('data-lang');
+
+                // 1. Tilni o'rnatish
+                setLanguage(selectedLang);
+
+                // 2. Overlayni yashirish
+                introOverlay.classList.add('hidden');
+
+                // 3. Musiqa uchun startAudioOnce ni chaqirish
+                startAudioOnce();
+            });
         });
-    });
+    }
 });

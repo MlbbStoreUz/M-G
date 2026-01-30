@@ -16,7 +16,7 @@
         4. Cormorant Garamond (Asosiy matn uchun)
     -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Italianno&family=Marcellus&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Italianno&family=Marcellus&family=Great+Vibes&family=Marck+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 </head>
 
@@ -37,14 +37,16 @@
             </div>
 
             <div class="intro-langs">
+                <button class="intro-lang-btn" data-lang="en">
+                    <span class="btn-label">EN</span>
+                </button>
                 <button class="intro-lang-btn" data-lang="uz">
-                    <span class="btn-label">UZB</span>
+                    <span class="btn-label">UZ</span>
                 </button>
                 <button class="intro-lang-btn" data-lang="ru">
-                    <span class="btn-label">RUS</span>
+                    <span class="btn-label">RU</span>
                 </button>
-                <button class="intro-lang-btn" data-lang="en">
-                    <span class="btn-label">ENG</span>
+
                 </button>
             </div>
 
@@ -165,10 +167,58 @@
                         </div>
                     </div>
 
-                    <!-- Qog'ozning Orqa Tomoni (Hozircha bo'sh) -->
+                    <!-- Qog'ozning Orqa Tomoni (Countdown Timer) -->
                     <div class="card-face card-back">
                         <div class="arched-content">
-                            <!-- Agar orqa tomonga biror narsa yozmoqchi bo'lsangiz, shu yerga yozish mumkin -->
+                            <div class="back-wreath-container">
+                                <div class="back-timer-wreath"></div>
+                                <div class="back-decoration-rings"></div>
+                                <div class="countdown-content">
+                                    <p class="timer-intro" data-i18n="timer-intro"></p>
+                                    <div class="timer-grid">
+                                        <div class="timer-item">
+                                            <span class="timer-val" id="timer-days">000</span>
+                                            <span class="timer-label" data-i18n="timer-days-label"></span>
+                                        </div>
+                                        <div class="timer-item">
+                                            <span class="timer-val" id="timer-hours">00</span>
+                                            <span class="timer-label" data-i18n="timer-hours-label"></span>
+                                        </div>
+                                        <div class="timer-item">
+                                            <span class="timer-val" id="timer-minutes">00</span>
+                                            <span class="timer-label" data-i18n="timer-minutes-label"></span>
+                                        </div>
+                                        <div class="timer-item">
+                                            <span class="timer-val" id="timer-seconds">00</span>
+                                            <span class="timer-label" data-i18n="timer-seconds-label"></span>
+                                        </div>
+                                    </div>
+                                    <p class="timer-outro" data-i18n="timer-outro"></p>
+                                </div> <!-- .countdown-content tugadi -->
+
+                                <!-- Pastki qism: Manzil, Naqsh va Tugmalar (Endi mustaqil) -->
+                                <div class="back-footer-block">
+                                    <div class="back-bottom-ornament"></div>
+                                    <div class="venue-info">
+                                        <div class="location-pin"></div>
+                                        <p class="venue-address" data-i18n="venue-address">SANTINI restorani</p>
+                                    </div>
+                                    <div class="map-links">
+                                        <a href="https://maps.apple.com/?address=Santini+Restaurant,+Massiv+Yunusabad-4,+Tashkent,+Uzbekistan&q=Santini+Restaurant"
+                                            target="_blank" rel="noopener noreferrer" class="map-btn apple-maps">
+                                            <span class="map-btn-label">Apple Maps</span>
+                                        </a>
+                                        <a href="https://yandex.uz/maps/?text=SANTINI+restaurant+Tashkent"
+                                            target="_blank" rel="noopener noreferrer" class="map-btn yandex-maps">
+                                            <span class="map-btn-label">Yandex Maps</span>
+                                        </a>
+                                        <a href="https://google.com/maps?q=SANTINI+restaurant+Tashkent" target="_blank"
+                                            rel="noopener noreferrer" class="map-btn google-maps">
+                                            <span class="map-btn-label">Google Maps</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

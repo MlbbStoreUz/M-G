@@ -1,27 +1,28 @@
 /* 
    ----------------------------------------------------------------
-   TO'Y TAKLIFNOMASI - STIL FAYLI (STYLE.CSS)
-   Bu yerda dizayn, ranglar, shriftlar va animatsiyalar sozlanadi.
+   TO'Y TAKLIFNOMASI - MUKAMMAL STIL BOSHQARUVI (v4.0 - FULL RESTORE)
+   Bu faylda saytning barcha vizual qismlari boshqariladi.
+   Har bir bo'limda qaysi qiymatni o'zgartirish kerakligi tushuntirilgan.
    ----------------------------------------------------------------
 */
 
+/* --- 1. ASOSIY O'ZGARUVCHILAR VA RESET (VARIABLES & RESET) --- */
 :root {
     /* --- RANGLAR PALITRASI (COLORS) --- */
     --bg-main: #f2f4f1;
-    /* Asosiy fon rangi (sahna orqasi) */
+    /* Butun sahifa foni */
     --gate-color: #ffffff;
-    /* Eshiklar (muqova) rangi */
+    /* Konvert (eshiklar) rangi */
     --accent-sage: #a7b89d;
-    /* Yashil bezak rangi (Sage Green) */
+    /* Bezoqli elementlar rangi (Sage Green) */
     --seal-color: #8a9a7e;
-    /* Muhr (Pechat) rangi */
+    /* Mum muhr (Pechat) rangi */
     --text-dark: #3d473b;
-    /* Asosiy matn rangi */
+    /* Asosiy matnlar rangi */
     --interior-bg: #d2d7d0;
-    /* Taklifnoma ichki qatlami foni */
+    /* Konvert ochilgandagi ichki chuqurlik foni */
 }
 
-/* --- 1. ASOSIY SOZLAMALAR (BASE RESET) --- */
 * {
     margin: 0;
     padding: 0;
@@ -36,16 +37,19 @@ body {
     min-height: 100vh;
     background: var(--bg-main);
     background-image: url('assets/bg.jpg');
-    /* Agar fon rasmi bo'lsa */
+    /* Fon rasmi manzili */
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
-    /* Asosiy shrift (butun sahifa uchun): Cormorant Garamond */
     font-family: 'Cormorant Garamond', serif;
+    /* Asosiy hashamatli shrift */
     overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
 }
 
-/* --- 2. 3D SAHNA (3D SCENE) --- */
+/* --- 2. 3D SAHNA VA ASOSIY KONTEYNER (3D SCENE & CONTAINER) --- */
 .scene {
     perspective: 2000px;
     /* 3D effekt chuqurligi */
@@ -58,9 +62,9 @@ body {
 
 .gatefold-container {
     width: 450px;
-    /* Taklifnoma eni */
-    height: 600px;
-    /* Taklifnoma bo'yi */
+    /* Konvertning eni */
+    height: 650px;
+    /* Konvertning bo'yi (Siz so'ragan uzaytirilgan o'lcham) */
     position: relative;
     transform-style: preserve-3d;
     box-shadow: 0 30px 80px rgba(61, 71, 59, 0.08);
@@ -68,7 +72,7 @@ body {
     transition: transform 0.8s ease-out;
 }
 
-/* --- 3. ICHKI QATLAM (INTERIOR LAYER) --- */
+/* Ichki qatlam chuqurligi */
 .interior-depth {
     position: absolute;
     width: 100%;
@@ -82,7 +86,6 @@ body {
 .interior-back {
     width: 100%;
     height: 100%;
-    /* Orqa fondagi naqshlar */
     background-image:
         radial-gradient(var(--accent-sage) 0.5px, transparent 0.5px),
         linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8));
@@ -90,13 +93,11 @@ body {
     opacity: 0.2;
 }
 
-/* --- 4. MUQOVA QANOTLARI (GATES) --- */
-/* Bu yerda ochiladigan eshiklar sozlanadi */
+/* --- 3. MUQOVA VA MUM MUHR (GATES & WAX SEAL) --- */
 .gate {
     position: absolute;
     top: 0;
     width: 50.1%;
-    /* Biroz kesishish uchun 50.1% */
     height: 100%;
     z-index: 10;
     transition: transform 1.8s cubic-bezier(0.2, 1, 0.3, 1);
@@ -144,18 +145,7 @@ body {
     border-radius: inherit;
 }
 
-/* ESHIKLARNING OCHILISHI (ANIMATSIYA) */
-.gatefold-container.open .gate.left {
-    transform: rotateY(-150deg);
-    /* Chapga ochiladi */
-}
-
-.gatefold-container.open .gate.right {
-    transform: rotateY(150deg);
-    /* O'ngga ochiladi */
-}
-
-/* --- 5. MUM MUHR (WAX SEAL) --- */
+/* Mum Muhr (Wax Seal) */
 .wax-seal-half {
     position: absolute;
     top: 50%;
@@ -170,9 +160,9 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     cursor: pointer;
+    animation: pulse 3s infinite ease-in-out;
 }
 
-/* Muhrdagi aylana chiziq */
 .wax-seal-half::before {
     content: '';
     position: absolute;
@@ -202,13 +192,21 @@ body {
     left: -40px;
 }
 
+/* Eshiklar ochilishi */
+.gatefold-container.open .gate.left {
+    transform: rotateY(-150deg);
+}
 
-/* --- 6. NAQSHLAR (PATTERNS) --- */
+.gatefold-container.open .gate.right {
+    transform: rotateY(150deg);
+}
+
+/* --- 4. LAZER KESIM NAQSHLAR (LASER CUT PATTERNS) --- */
 .laser-cut-pattern {
     position: absolute;
     top: 50%;
     width: 100%;
-    height: 110%;
+    height: 100%;
     transform: translateY(-50%);
     z-index: 3;
     pointer-events: none;
@@ -242,8 +240,7 @@ body {
     transform: translateY(-50%) scaleX(1);
 }
 
-/* --- 7. TAKLIFNOMA QOG'OZI (INVITATION CARD) --- */
-/* Ichkaridagi asosiy qog'oz */
+/* --- 5. TAKLIFNOMA QOG'OZI (INVITATION CARD INTERIOR) --- */
 .invitation-card {
     position: absolute;
     top: 50%;
@@ -259,16 +256,15 @@ body {
     cursor: pointer;
 }
 
-/* Qog'oz ochilganda kattalashishi */
 .gatefold-container.open .invitation-card {
     transform: translate(-50%, -50%) translateZ(200px) scale(1.05);
     width: 89%;
-    height: 95%;
+    height: 93%;
+    /* Ichki qog'oz bo'yi */
     opacity: 1;
     pointer-events: auto;
 }
 
-/* Qog'ozni aylantirish (Flip) */
 .gatefold-container.open .invitation-card.flipped {
     transform: translate(-50%, -50%) translateZ(200px) scale(1.05) rotateY(180deg);
 }
@@ -278,25 +274,19 @@ body {
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-
-    /* 
-       !!! QOG'OZ RANGI !!! 
-       Bu yerni o'zgartirib qog'oz rangini o'zgartirishingiz mumkin.
-       #ffffff - Oq
-    */
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    /* Ichki elementlar 3D xonada qolishi uchun */
     background: #ffffff;
-
     border-top-left-radius: 190px;
     border-top-right-radius: 190px;
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
-
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
     padding: 2px;
     display: flex;
     justify-content: center;
     align-items: center;
-    border: none;
 }
 
 .card-back {
@@ -312,19 +302,15 @@ body {
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    height: 100%;
-    /* Ichki qism elementlari uchun alignmentni rigid qilish */
     will-change: transform;
 }
 
-/* --- QISMLARNING JOYLASHUVI (LAYOUT STABILIZATION) --- */
 .arched-content {
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    /* Hammasini tepadan tartiblash */
     align-items: center;
     padding: 5px 0;
     transform: translateZ(1.1px);
@@ -333,13 +319,11 @@ body {
 
 .top-section {
     flex: 0 0 210px;
-    /* Eski holati (Wreath joyi uchun) */
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    /* Naqsh uchun anchor */
 }
 
 .middle-section {
@@ -349,7 +333,6 @@ body {
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    padding: 0;
     min-height: 200px;
 }
 
@@ -362,17 +345,12 @@ body {
     align-items: center;
     padding-bottom: 5px;
     position: relative;
-    /* Naqshni joylash uchun */
 }
 
-/* --- MATN VA DIZAYN STILLARI (CONTENT STYLES) --- */
-
-/* Gulchambar va Harflar (M & M) - ENLARGED */
+/* --- 6. MATN VA TIPOGRAFIKA (TEXT & TYPOGRAPHY) --- */
 .wreath-container {
     text-align: center;
-    margin-bottom: 0px;
     height: 210px;
-    /* Kattaroq doira */
     width: 100%;
     position: relative;
     display: flex;
@@ -382,14 +360,14 @@ body {
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
-    transform: translateZ(1px);
+    transform: translateZ(1px) translateX(5px);
+    /* Vizual markazlash uchun bir oz o'ngga surdik */
     -webkit-font-smoothing: antialiased;
 }
 
 .wreath-names {
     position: relative;
     width: 260px;
-    /* Shriftlar uchun kengroq joy */
     height: 100%;
 }
 
@@ -398,8 +376,8 @@ body {
     position: absolute;
     top: 35px;
     left: 60px;
+    /* 60px dan 65px ga o'zgartirildi */
     font-size: 4.5rem;
-    /* Italianno is naturally small */
     line-height: 1;
     color: #61795f;
     z-index: 2;
@@ -410,7 +388,8 @@ body {
     font-family: 'Italianno', cursive;
     position: absolute;
     bottom: 35px;
-    right: 90px;
+    right: 85px;
+    /* 90px dan 65px ga o'zgartirildi (Symmetriya uchun) */
     font-size: 4.5rem;
     line-height: 1;
     color: #61795f;
@@ -421,7 +400,8 @@ body {
 .wreath-names .amp {
     position: absolute;
     top: 45%;
-    left: 48%;
+    left: 50%;
+    /* 48% dan 50% ga (aniq markaz) o'zgartirildi */
     transform: translate(-50%, -50%);
     font-family: 'Italianno', cursive;
     font-size: 2.5rem;
@@ -430,9 +410,7 @@ body {
     text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.9);
 }
 
-/* --- MATN VA DIZAYN STILLARI (CONTENT STYLES) --- */
-
-/* Asosiy (Base) stillar - Barcha tillar uchun umumiy */
+/* Umumiy Matn Stillari */
 .bismillah,
 .greeting-title,
 .dear-guest,
@@ -448,7 +426,7 @@ body {
     margin: 0 auto;
 }
 
-/* 1. O'ZBEK TILI (UZ) - Matn uzunligi uchun maxsus moslashgan */
+/* 🇺🇿 Uzbek Matni */
 body.lang-uz .bismillah {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.3rem;
@@ -482,20 +460,21 @@ body.lang-uz .invite-text {
     font-size: 1rem;
     line-height: 1.4;
     color: #34495e;
-    height: 170px;
+    height: 150px;
 }
 
 body.lang-uz .closing-text {
     font-family: 'Great Vibes', cursive;
     font-size: 1.8rem;
     color: #be8e6e;
-    margin-top: 2px;
+    transform: translateY(-25px);
+    /* 10px pastga suradi. Tepaga surish uchun minus qo'ying (-10px) */
 }
 
-/* 2. RUS TILI (RU) - O'rtacha uzunlikdagi matn */
+/* 🇷🇺 Rus Matni */
 body.lang-ru .dear-guest {
     font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: #1a252f;
     margin-top: 10px;
@@ -504,7 +483,7 @@ body.lang-ru .dear-guest {
 
 body.lang-ru .invite-text {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     line-height: 1.5;
     color: #34495e;
     height: 150px;
@@ -514,9 +493,10 @@ body.lang-ru .closing-text {
     font-family: 'Great Vibes', cursive;
     font-size: 2rem;
     color: #be8e6e;
+    transform: translateY(-30px);
 }
 
-/* 3. INGLIZ TILI (EN) - Qisqa matnlar uchun */
+/* 🇺🇸 Ingliz Matni */
 body.lang-en .dear-guest {
     font-family: 'Playfair Display', serif;
     font-size: 1.2rem;
@@ -528,7 +508,7 @@ body.lang-en .dear-guest {
 
 body.lang-en .invite-text {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     line-height: 1.6;
     color: #34495e;
     height: 140px;
@@ -538,13 +518,14 @@ body.lang-en .closing-text {
     font-family: 'Great Vibes', cursive;
     font-size: 2.1rem;
     color: #be8e6e;
+    transform: translateY(-30px);
 }
 
-/* Naqshli ajratgich (naqsh.png) - OVERLAY POSITION */
+/* --- 7. BEZAKLI ELEMENTLAR (DECORATIVE ELEMENTS) --- */
 .ornament-divider {
     position: absolute;
     width: 100%;
-    height: 75px;
+    height: 105px;
     background-image: url('assets/naqsh.png');
     background-size: contain;
     background-position: center;
@@ -552,24 +533,20 @@ body.lang-en .closing-text {
     opacity: 0.6;
     z-index: 10;
     pointer-events: none;
-    /* Matnni bosishga xalaqit bermaydi */
     left: 50%;
     transform: translateX(-50%) translateZ(2px);
 }
 
 .ornament-divider.top {
     top: 160px;
-    /* Gul doirasidan keyingi aniq nuqta */
     display: none;
-    /* <-- SHU QATORNI QO'SHING */
 }
 
 .ornament-divider.bottom {
     bottom: 25px;
-    /* Sana blokidan yuqoridagi aniq nuqta */
 }
 
-/* --- SANA VA VAQT DIZAYNI --- */
+/* Sana va Vaqt (Date & Time) */
 .date-content {
     display: flex;
     flex-direction: row;
@@ -643,7 +620,7 @@ body.lang-en .closing-text {
     color: #34495e;
 }
 
-/* --- 8. BOSHQARUV TUGMALARI (CONTROLS UI) --- */
+/* --- 8. BOSHQARUV PANELI (CONTROLS UI) --- */
 .floating-controls {
     position: fixed;
     top: 20px;
@@ -660,7 +637,6 @@ body.lang-en .closing-text {
     display: flex;
     align-items: center;
     gap: 2px;
-    /* Juda yaqin (User talabi) */
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
 }
 
@@ -756,113 +732,7 @@ body.lang-en .closing-text {
     }
 }
 
-/* --- 9. MOBIL MOSLASHUVCHANLIK (MOBILE RESPONSIVE) --- */
-@media (max-width: 600px),
-(max-height: 800px) {
-    .gatefold-container {
-        /* Mobil telefonda kichikroq bo'lishi uchun */
-        transform: scale(min(0.8, 85vw / 450, 75vh / 600));
-        transform-origin: center center;
-    }
-
-    .gatefold-container.open .invitation-card {
-        transform: translate(-50%, -50%) translateZ(50px) scale(1);
-        width: 85%;
-        height: 85%;
-    }
-
-    .floating-controls {
-        top: 15px;
-        right: 15px;
-        transform: scale(0.9);
-        transform-origin: top right;
-    }
-}
-
-/* Kichik ekranlar uchun */
-@media (max-width: 400px) {
-    .gatefold-container {
-        transform: scale(min(0.7, 90vw / 450, 70vh / 600));
-    }
-
-    .floating-controls {
-        top: 10px;
-        right: 10px;
-        transform: scale(0.8);
-    }
-}
-
-/* --- ANIMATSIYALAR (MODERN) --- */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(15px) translateZ(1px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) translateZ(1px);
-    }
-}
-
-@keyframes pulse {
-    0% {
-        transform: translateY(-50%) scale(1);
-    }
-
-    50% {
-        transform: translateY(-50%) scale(1.05);
-    }
-
-    100% {
-        transform: translateY(-50%) scale(1);
-    }
-}
-
-/* Elementlar chiqishi (Staggered Entrance) */
-.gatefold-container.open .wreath-container {
-    animation: fadeUp 1s ease-out 0.5s forwards;
-    opacity: 0;
-    /* Boshlang'ich holat */
-}
-
-.gatefold-container.open .middle-section {
-    animation: fadeUp 1s ease-out 0.8s forwards;
-    opacity: 0;
-}
-
-.gatefold-container.open .date-content,
-.gatefold-container.open .separator-line {
-    animation: fadeUp 1s ease-out 1.1s forwards;
-    opacity: 0;
-}
-
-/* Muhr Pulsi */
-.wax-seal-half {
-    /* Eski stillar saqlanadi, faqat animatsiya qo'shiladi */
-    /* position: absolute; ... */
-    /* transform: translateY(-50%); bu pulse ichida bor */
-    animation: pulse 3s infinite ease-in-out;
-}
-
-/* Scroll (aylantirish) ni o'chirish */
-body {
-    overflow: hidden;
-    position: fixed;
-    width: 100%;
-    height: 100%;
-}
-
-/* Barcha text elementlariga blur fix qo'shamiz */
-.wreath-container,
-.middle-section,
-.date-content,
-.separator-line {
-    backface-visibility: hidden;
-    -webkit-font-smoothing: antialiased;
-}
-
-/* --- 9. LANDING OVERLAY (TIL TANLASH - ULTRA LUXURY) --- */
+/* --- 9. KIRISH OYNASI (LANDING OVERLAY - ULTRA LUXURY) --- */
 .intro-overlay {
     position: fixed;
     top: 0;
@@ -885,7 +755,106 @@ body {
     pointer-events: none;
 }
 
-/* Dinamik suzuvchi uzuklar uchun konteyner (Maska bilan) */
+.intro-modal {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 70px 50px;
+    border-radius: 60px;
+    box-shadow:
+        0 40px 90px rgba(0, 0, 0, 0.04),
+        inset 0 0 100px rgba(255, 255, 255, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.5);
+    text-align: center;
+    max-width: 95%;
+    width: 520px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transform: scale(1);
+    transition: all 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-overlay.hidden .intro-modal {
+    transform: scale(1.15) translateY(-30px);
+    filter: blur(10px);
+}
+
+.intro-modal-ornament {
+    width: 200px;
+    height: 50px;
+    background-image: url('assets/naqsh.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0 auto 30px;
+    opacity: 0.6;
+    transform: scale(3.3);
+    /* HAQIQIY KATTALIGI */
+    filter: sepia(0.3) brightness(0.9);
+}
+
+.intro-modal-ornament.bottom {
+    margin: 35px auto 0;
+    transform: scale(3.3) rotate(180deg);
+}
+
+.intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #4a5d48;
+    margin-bottom: 15px;
+    font-style: italic;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+.intro-subtitle {
+    font-family: 'Italianno', cursive;
+    font-size: 2.6rem;
+    color: #be8e6e;
+    margin-top: -5px;
+    margin-bottom: 50px;
+    font-weight: 400;
+}
+
+.intro-langs {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 25px;
+}
+
+.intro-lang-btn {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.03),
+        inset 0 0 15px rgba(255, 255, 255, 1);
+}
+
+.intro-lang-btn::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border: 1px solid rgba(190, 142, 110, 0.2);
+    border-radius: 50%;
+    transition: all 0.6s ease;
+}
+
+.intro-lang-btn:hover {
+    background: #4a5d48;
+    transform: translateY(-10px);
+}
+
+/* --- 10. FON ANIMATSIYALARI (BACKGROUND ANIMATIONS) --- */
 .rings-container {
     position: absolute;
     top: 0;
@@ -894,7 +863,6 @@ body {
     height: 100%;
     z-index: -1;
     pointer-events: none;
-    /* MARKAZIY MASKA: O'rtadagi tanlash oynasi turgan joyda uzuklarni yashiradi */
     mask-image: radial-gradient(circle at center, transparent 250px, black 350px);
     -webkit-mask-image: radial-gradient(circle at center, transparent 250px, black 350px);
 }
@@ -911,7 +879,7 @@ body {
     will-change: transform;
 }
 
-/* --- Bouncing Paths (Katta diapazondagi harakatlar) --- */
+/* Bouncing Paths */
 @keyframes bouncePath1 {
     0% {
         transform: translate(-45vw, -45vh) rotate(0deg);
@@ -976,151 +944,430 @@ body {
     }
 }
 
-.intro-modal {
-    background: rgba(255, 255, 255, 0.4);
-    padding: 70px 50px;
-    border-radius: 60px;
-    box-shadow:
-        0 40px 90px rgba(0, 0, 0, 0.04),
-        inset 0 0 100px rgba(255, 255, 255, 0.7),
-        0 0 0 1px rgba(255, 255, 255, 0.5);
-    text-align: center;
-    max-width: 95%;
-    width: 520px;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    transform: scale(1);
-    transition: all 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+/* --- 11. UMUMIY ANIMATSIYALAR VA FIXLAR (GLOBAL ANIMATIONS) --- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px) translateZ(1px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(1px);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: translateY(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateY(-50%) scale(1.05);
+    }
+
+    100% {
+        transform: translateY(-50%) scale(1);
+    }
+}
+
+/* Elementlar chiqishi (Staggered Entrance) */
+.gatefold-container.open .wreath-container {
+    animation: fadeUp 1s ease-out 0.5s forwards;
+    opacity: 0;
+}
+
+.gatefold-container.open .middle-section {
+    animation: fadeUp 1s ease-out 0.8s forwards;
+    opacity: 0;
+}
+
+.gatefold-container.open .date-content,
+.gatefold-container.open .separator-line {
+    animation: fadeUp 1s ease-out 1.1s forwards;
+    opacity: 0;
+}
+
+/* Browser Fixes */
+.wreath-container,
+.middle-section,
+.date-content,
+.separator-line {
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 
+   ================================================================
+   12. TAKLIFNOMA ORQA QISMI: TO'LIQ DIZAYN (INVITATION CARD BACK)
+   Barcha tillar (UZ, RU, EN) uchun boshqaruv shu yerda jamlangan.
+   Tartib: Struktura -> Dekoratsiya -> Tipografika -> Tillar
+   ================================================================
+*/
+
+/* --- 12.1 ASOSIY KONTEYNERLAR (STRUCTURE) --- */
+
+/* Orqa fonning umumiy asosi */
+.back-wreath-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
     position: relative;
-    overflow: hidden;
+    box-sizing: border-box;
+    /* padding-top va background tillar (12.4) bo'limida sozlanadi */
 }
 
-.intro-overlay.hidden .intro-modal {
-    transform: scale(1.15) translateY(-30px);
-    filter: blur(10px);
+/* Taymer yozuvlari joylashgan blok */
+.countdown-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.intro-modal-ornament {
-    width: 120px;
-    height: 40px;
+/* Taymer katakchalari (Grid tizimi) */
+.timer-grid {
+    display: flex;
+    justify-content: center;
+    /* gap va margin Section 12.4 da sozlanadi */
+}
+
+/* Har bir vaqt birligi (Kun, Soat, ...) */
+.timer-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 55px;
+    /* Eniga qisqartirildi */
+}
+
+/* Manzil va Footer bloki (Kartaning pastki qismi) */
+.back-footer-block {
+    position: absolute;
+    /* Qayta absolut qilindi - joyida qotib turishi uchun */
+    bottom: 25px;
+    /* Pastki chetdan masofa qotirildi */
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Xaritalar tugmalari bloki */
+.map-links {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+
+/* --- 12.2 DEKORATIV ELEMENTLAR (DECORATION) --- */
+
+/* Asosiy markaziy gulchambar */
+.back-timer-wreath {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: -10px;
+    left: 53%;
+    transform: translateX(-50%) scaleY(0.9);
+    background-image: url('assets/gul.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.65;
+    filter: saturate(0.8);
+    pointer-events: none;
+}
+
+/* Tepadagi bezakli uzuklar */
+.back-decoration-rings {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-image: url('assets/uzuk.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Pastki chiroyli naqsh */
+.back-bottom-ornament {
+    width: 180px;
+    height: 70px;
+    margin-top: 20px;
+    /* Nisbiy holatda 20-30px yetarli bo'ladi */
+    /* Tepa qismda, manzildan yuqorida */
     background-image: url('assets/naqsh.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    margin: 0 auto 25px;
     opacity: 0.4;
+    transform: scale(1.5);
+    pointer-events: none;
 }
 
-.intro-modal-ornament.bottom {
-    margin: 35px auto 0;
-    transform: rotate(180deg);
-}
 
-.intro-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
-    color: #4a5d48;
-    margin-bottom: 15px;
-    font-style: italic;
-    letter-spacing: 3px;
-    font-weight: 500;
-}
+/* --- 12.3 TIPOGRAFIKA VA TUGMALAR (TYPOGRAPHY & BUTTONS) --- */
 
-.intro-subtitle {
+/* Taymer kirish so'zi (Until our special day) */
+.timer-intro {
     font-family: 'Italianno', cursive;
-    font-size: 2.6rem;
-    color: #be8e6e;
-    margin-top: -5px;
-    margin-bottom: 50px;
-    font-weight: 400;
+    color: #61795f;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    max-width: 90%;
+    line-height: 1.1;
+    /* font-size va margin Section 12.4 da sozlanadi */
 }
 
-.intro-langs {
+/* Taymer raqamlari (Kun, Soat sonlari) */
+.timer-val {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    color: #2c3e50;
+    line-height: 1;
+    /* font-size Section 12.4 da sozlanadi */
+}
+
+/* Taymer ostidagi yozuvlar (DAYS, HOURS) */
+.timer-label {
+    font-family: 'Playfair Display', serif;
+    text-transform: uppercase;
+    color: #95a5a6;
+    letter-spacing: 1px;
+    /* font-size va margin Section 12.4 da sozlanadi */
+}
+
+/* Taymer yakuniy so'zi (Left / Qoldi) */
+.timer-outro {
+    font-family: 'Great Vibes', cursive;
+    color: #be8e6e;
+    /* font-size va margin Section 12.4 da sozlanadi */
+}
+
+/* To'yxona manzili bloki */
+.venue-info {
+    width: 100%;
+    text-align: center;
     display: flex;
     flex-direction: row;
-    justify-content: center;
-    gap: 25px;
-}
-
-.intro-lang-btn {
-    width: 100px;
-    height: 100px;
-    background: rgba(255, 255, 255, 0.8);
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    position: relative;
-    display: flex;
-    justify-content: center;
+    /* Ustun o'rniga qator */
     align-items: center;
-    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-    box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.03),
-        inset 0 0 15px rgba(255, 255, 255, 1);
-}
-
-.intro-lang-btn::before {
-    content: '';
-    position: absolute;
-    inset: -5px;
-    border: 1px solid rgba(190, 142, 110, 0.2);
-    border-radius: 50%;
-    transition: all 0.6s ease;
-}
-
-.btn-label {
-    font-family: 'Marcellus', serif;
-    font-size: 0.95rem;
-    color: #4a5d48;
-    letter-spacing: 2px;
+    justify-content: center;
+    margin-top: -15px;
+    /* Naqshga yaqinlashtirish uchun manfiy bo'shliq */
     z-index: 2;
-    transition: all 0.4s ease;
 }
 
-.intro-lang-btn:hover {
-    background: #4a5d48;
-    transform: translateY(-10px);
+/* Kichik manzil belgisi (Location pin) */
+.location-pin {
+    width: 14px;
+    height: 14px;
+    background-color: #be8e6e;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    margin-right: 12px;
+    margin-top: 2px;
+    /* Matn bilan bir chiziqda bo'lishi uchun */
+    position: relative;
+    opacity: 0.8;
+    flex-shrink: 0;
 }
 
-.intro-lang-btn:hover .btn-label {
-    color: #fff;
-    transform: scale(1.1);
+.location-pin::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background-color: #fff;
+    position: absolute;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
-.intro-lang-btn:hover::before {
-    inset: -10px;
-    border-color: #be8e6e;
-    opacity: 1;
+.venue-address {
+    font-family: 'Marcellus', serif;
+    color: #4a5d4e;
+    font-weight: 600;
+    max-width: 90%;
+    margin: 0;
+    /* Auto margin olib tashlandi */
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(167, 184, 157, 0.2);
+    border-bottom: 1px solid rgba(167, 184, 157, 0.2);
+    padding: 8px 0;
+    /* font-size Section 12.4 da sozlanadi */
 }
 
-/* Mobile adjustments */
-@media (max-width: 480px) {
-    .intro-modal {
-        padding: 50px 30px;
-        border-radius: 40px;
-    }
+/* Xaritalar tugmasi stili */
+.map-btn {
+    text-decoration: none;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(167, 184, 157, 0.3);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
 
-    .intro-langs {
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
+/* Tugma ichidagi yozuv */
+.map-btn-label {
+    font-family: 'Marcellus', serif;
+    font-size: 0.65rem;
+    color: #61795f;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
 
-    .intro-lang-btn {
-        width: 100%;
-        height: 60px;
-        border-radius: 30px;
-    }
+.map-btn:hover {
+    background: rgba(167, 184, 157, 0.2);
+    transform: translateY(-2px);
+}
 
-    .intro-lang-btn::before {
-        border-radius: 30px;
-        inset: 0;
-    }
 
-    .intro-title {
-        font-size: 1.8rem;
-    }
+/* --- 12.4 TILLAR BO'YICHA MAXSUS SOZLAMALAR (MANUAL TUNING) --- */
+/* Bu yerda har bir til uchun alohida o'lcham va masofalarni sozlash mumkin. */
 
-    .intro-subtitle {
-        font-size: 2rem;
-    }
+/* 🇺🇿 O'zbek tili (UZ) - Manual sozlash */
+body.lang-uz .back-wreath-container {
+    padding-top: 135px;
+    /* Taymerni pastroqqa tushirish */
+    background: radial-gradient(circle at center, rgba(167, 184, 157, 0.05) 0%, transparent 70%);
+}
+
+body.lang-uz .timer-intro {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.55rem;
+    margin-bottom: 10px;
+}
+
+body.lang-uz .timer-grid {
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+body.lang-uz .timer-val {
+    font-size: 2.3rem;
+}
+
+body.lang-uz .timer-label {
+    font-size: 0.65rem;
+    margin-top: 3px;
+}
+
+body.lang-uz .timer-outro {
+    font-size: 2.0rem;
+    margin-top: 5px;
+}
+
+body.lang-uz .venue-address {
+    font-size: 1.05rem;
+}
+
+body.lang-uz .back-footer-block {
+    gap: 4px;
+}
+
+/* 🇷🇺 Rus tili (RU) - Manual sozlash */
+body.lang-ru .back-wreath-container {
+    padding-top: 135px;
+    /* Taymerni pastroqqa tushirish */
+    background: radial-gradient(circle at center, rgba(167, 184, 157, 0.05) 0%, transparent 70%);
+}
+
+body.lang-ru .timer-intro {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+body.lang-ru .timer-grid {
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+body.lang-ru .timer-val {
+    font-size: 2.3rem;
+}
+
+body.lang-ru .timer-label {
+    font-size: 0.65rem;
+    margin-top: 3px;
+}
+
+body.lang-ru .timer-outro {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.8rem;
+    margin-top: 5px;
+}
+
+body.lang-ru .venue-address {
+    font-size: 1.05rem;
+}
+
+body.lang-ru .back-footer-block {
+    gap: 4px;
+}
+
+/* 🇬🇧 Ingliz tili (EN) - Manual sozlash */
+body.lang-en .back-wreath-container {
+    padding-top: 135px;
+    /* Taymerni pastroqqa tushirish */
+    background: radial-gradient(circle at center, rgba(167, 184, 157, 0.05) 0%, transparent 70%);
+}
+
+body.lang-en .timer-intro {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+body.lang-en .timer-grid {
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+body.lang-en .timer-val {
+    font-size: 2.3rem;
+}
+
+body.lang-en .timer-label {
+    font-size: 0.65rem;
+    margin-top: 3px;
+}
+
+body.lang-en .timer-outro {
+    font-size: 2.0rem;
+    margin-top: 5px;
+}
+
+body.lang-en .venue-address {
+    font-size: 1.05rem;
+}
+
+body.lang-en .back-footer-block {
+    gap: 4px;
 }

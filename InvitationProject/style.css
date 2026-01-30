@@ -64,7 +64,7 @@ body {
     width: 450px;
     /* Konvertning eni */
     height: 650px;
-    /* Konvertning bo'yi (Siz so'ragan uzaytirilgan o'lcham) */
+    /* Konvertning bo'yi */
     position: relative;
     transform-style: preserve-3d;
     box-shadow: 0 30px 80px rgba(61, 71, 59, 0.08);
@@ -757,7 +757,7 @@ body.lang-en .closing-text {
 
 .intro-modal {
     background: rgba(255, 255, 255, 0.4);
-    padding: 70px 50px;
+    padding: 60px 40px;
     border-radius: 60px;
     box-shadow:
         0 40px 90px rgba(0, 0, 0, 0.04),
@@ -765,7 +765,8 @@ body.lang-en .closing-text {
         0 0 0 1px rgba(255, 255, 255, 0.5);
     text-align: center;
     max-width: 95%;
-    width: 520px;
+    width: 440px;
+    /* 520px dan kichraytirildi - Ixcham ko'rinish uchun */
     border: 1px solid rgba(255, 255, 255, 0.8);
     transform: scale(1);
     transition: all 1.5s cubic-bezier(0.19, 1, 0.22, 1);
@@ -1368,4 +1369,62 @@ body.lang-en .venue-address {
 
 body.lang-en .back-footer-block {
     gap: 4px;
+}
+
+/* --- 13. RESPONSIVE DIZAYN (MOBILE OPTIMIZATION) --- */
+@media screen and (max-width: 480px) {
+
+    /* Mobil qurilmalar uchun umumiy masshtab */
+    .gatefold-container {
+        width: 340px;
+        /* Kichikroq ekranlarga moslash */
+        height: 520px;
+    }
+
+    .intro-modal {
+        width: 90%;
+        padding: 40px 25px;
+        border-radius: 40px;
+    }
+
+    .intro-title {
+        font-size: 1.6rem;
+    }
+
+    .intro-subtitle {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .intro-lang-btn {
+        width: 80px;
+        height: 80px;
+    }
+
+    /* Uzuklar o'lchamini mobilga moslash */
+    .wreath-container {
+        height: 180px;
+        transform: translateZ(1px) scale(0.85);
+    }
+
+    /* Footer blokini mobilga moslash */
+    .back-footer-block {
+        bottom: 15px;
+    }
+
+    .map-btn {
+        padding: 6px 10px;
+    }
+
+    .map-btn-label {
+        font-size: 0.55rem;
+    }
+}
+
+@media screen and (max-width: 360px) {
+
+    /* Juda kichik ekranlar (iPhone SE va h.k.) */
+    .gatefold-container {
+        transform: scale(0.85);
+    }
 }

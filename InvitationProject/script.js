@@ -309,42 +309,43 @@ document.addEventListener('DOMContentLoaded', () => {
         const ringsContainer = document.getElementById('rings-container');
         const createFloatingRings = (count) => {
             if (!ringsContainer) return;
-            const paths = ['bouncePath1', 'bouncePath2', 'bouncePath3', 'bouncePath4'];
+            const paths = ['floatPath1', 'floatPath2', 'floatPath3', 'floatPath4'];
 
             for (let i = 0; i < count; i++) {
                 const ring = document.createElement('div');
                 ring.className = 'floating-ring';
 
-                // Uzuklarning o'lchamini tasodifiy (random) qilish
-                const size = Math.random() * 150 + 150;
+                // O'lchamlarni yanada xilma-xil qilish
+                const size = Math.random() * 100 + 100; // 100px dan 200px gacha
                 ring.style.width = `${size}px`;
                 ring.style.height = `${size}px`;
 
-                // Boshlang'ich nuqtalarni ekranga tarqatish
-                const startTop = Math.random() * 80 + 10;
-                const startLeft = Math.random() * 80 + 10;
+                // Ekranga tarqatish - markazdan qochish mantiqi bilan
+                const startTop = Math.random() * 90;
+                const startLeft = Math.random() * 90;
+
                 ring.style.top = `${startTop}%`;
                 ring.style.left = `${startLeft}%`;
                 ring.style.marginTop = `-${size / 2}px`;
                 ring.style.marginLeft = `-${size / 2}px`;
 
-                // CSS'dagi maxsus bouncing yo'nalishlaridan birini tanlash
                 const path = paths[Math.floor(Math.random() * paths.length)];
 
-                // Har bir uzuk uchun alohida tezlik va kechikish vaqti
-                const duration = Math.random() * 10 + 20;
-                const delay = Math.random() * -30;
-                ring.style.animation = `${path} ${duration}s linear infinite`;
+                // Sekinroq va sokinroq harakat (25-45 soniya)
+                const duration = Math.random() * 20 + 25;
+                const delay = Math.random() * -45;
+
+                ring.style.animation = `${path} ${duration}s ease-in-out infinite`;
                 ring.style.animationDelay = `${delay}s`;
 
-                // Shaffoflik darajasini tasodifiy va nozik qilish
-                ring.style.opacity = Math.random() * 0.08 + 0.04;
+                // Juda nozik shaffoflik
+                ring.style.opacity = Math.random() * 0.06 + 0.03;
 
                 ringsContainer.appendChild(ring);
             }
         };
-        // 12 dona uzuk butun ekran bo'ylab professional ko'rinish beradi
-        createFloatingRings(12);
+        // 10 ta uzuk chiroyli va tartibli ko'rinish uchun yetarli
+        createFloatingRings(10);
 
         // Landing oynasidagi til tugmalariga bosilganda
         introBtns.forEach(btn => {

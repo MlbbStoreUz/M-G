@@ -245,7 +245,8 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) scale(0.4) translateZ(-400px);
+    transform: translate(-50%, -50%) scale(0.6) translateZ(-50px);
+    /* 0.4 dan 0.6 ga, -400px dan -50px ga o'zgartirildi */
     width: 85%;
     height: 95%;
     z-index: 50;
@@ -257,7 +258,8 @@ body {
 }
 
 .gatefold-container.open .invitation-card {
-    transform: translate(-50%, -50%) translateZ(200px) scale(1.05);
+    transform: translate(-50%, -50%) translateZ(80px) scale(1);
+    /* 200px dan 80px ga, 1.05 dan 1 ga kamaytirildi */
     width: 89%;
     height: 93%;
     /* Ichki qog'oz bo'yi */
@@ -266,7 +268,7 @@ body {
 }
 
 .gatefold-container.open .invitation-card.flipped {
-    transform: translate(-50%, -50%) translateZ(200px) scale(1.05) rotateY(180deg);
+    transform: translate(-50%, -50%) translateZ(80px) scale(1) rotateY(180deg);
 }
 
 .card-face {
@@ -1374,12 +1376,24 @@ body.lang-en .back-footer-block {
 /* --- 13. RESPONSIVE DIZAYN (MOBILE OPTIMIZATION) --- */
 @media screen and (max-width: 480px) {
 
-    /* Mobil qurilmalar uchun umumiy masshtab - Original proporsiyalarni saqlagan holda */
+    /* Mobil qurilmalar uchun umumiy masshtab - Ixcham ko'rinish uchun */
     .gatefold-container {
-        width: 450px;  /* Original o'lchamga qaytaramiz */
-        height: 650px; /* Original o'lchamga qaytaramiz */
-        transform: scale(0.78); /* Ekran o'lchamiga qarab masshtablaymiz */
+        width: 450px;
+        height: 650px;
+        transform: scale(0.6);
+        /* Asosiy masshtab */
         transform-origin: center;
+        transform-style: preserve-3d !important;
+    }
+
+    /* Mobil brauzerlar uchun nozik 3D muvozanat */
+    .gatefold-container.open .invitation-card {
+        transform: translate(-50%, -50%) translateZ(100px) scale(1) !important;
+        /* Mobil uchun ham 100px va scale 1 */
+    }
+
+    .gatefold-container.open .invitation-card.flipped {
+        transform: translate(-50%, -50%) translateZ(100px) scale(1) rotateY(180deg) !important;
     }
 
     .intro-modal {
@@ -1388,12 +1402,16 @@ body.lang-en .back-footer-block {
         border-radius: 40px;
     }
 
+    /* ... qolgan mobil sozlamalar ... */
     .intro-title {
-        font-size: 1.6rem;
+        font-size: 2rem;
+        /* 1.6rem dan oshirildi */
+        margin-bottom: 15px;
     }
 
     .intro-subtitle {
-        font-size: 1.8rem;
+        font-size: 1.2rem;
+        /* 1.8rem dan kamaytirildi - Ierarxiya to'g'irlandi */
         margin-bottom: 30px;
     }
 
@@ -1402,13 +1420,11 @@ body.lang-en .back-footer-block {
         height: 80px;
     }
 
-    /* Uzuklar o'lchamini mobilga moslash */
     .wreath-container {
         height: 180px;
         transform: translateZ(1px) scale(0.85);
     }
 
-    /* Footer blokini mobilga moslash */
     .back-footer-block {
         bottom: 15px;
     }
@@ -1422,15 +1438,23 @@ body.lang-en .back-footer-block {
     }
 }
 
-@media screen and (max-width: 400px) {
+@media screen and (max-width: 414px) {
     .gatefold-container {
-        transform: scale(0.7); /* Kichikroq telefonlar uchun */
+        transform: scale(0.68);
+        /* Yana ham ixchamlashtirildi */
+    }
+}
+
+@media screen and (max-width: 390px) {
+    .gatefold-container {
+        transform: scale(0.65);
+        /* Atrofida ko'proq joy qolishi uchun */
     }
 }
 
 @media screen and (max-width: 360px) {
-    /* Juda kichik ekranlar (iPhone SE va h.k.) */
     .gatefold-container {
-        transform: scale(0.65);
+        transform: scale(0.6);
+        /* SE va kichik ekranlar uchun ideal */
     }
 }

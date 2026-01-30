@@ -1374,11 +1374,12 @@ body.lang-en .back-footer-block {
 /* --- 13. RESPONSIVE DIZAYN (MOBILE OPTIMIZATION) --- */
 @media screen and (max-width: 480px) {
 
-    /* Mobil qurilmalar uchun umumiy masshtab */
+    /* Mobil qurilmalar uchun umumiy masshtab - Original proporsiyalarni saqlagan holda */
     .gatefold-container {
-        width: 340px;
-        /* Kichikroq ekranlarga moslash */
-        height: 520px;
+        width: 450px;  /* Original o'lchamga qaytaramiz */
+        height: 650px; /* Original o'lchamga qaytaramiz */
+        transform: scale(0.78); /* Ekran o'lchamiga qarab masshtablaymiz */
+        transform-origin: center;
     }
 
     .intro-modal {
@@ -1421,10 +1422,15 @@ body.lang-en .back-footer-block {
     }
 }
 
-@media screen and (max-width: 360px) {
+@media screen and (max-width: 400px) {
+    .gatefold-container {
+        transform: scale(0.7); /* Kichikroq telefonlar uchun */
+    }
+}
 
+@media screen and (max-width: 360px) {
     /* Juda kichik ekranlar (iPhone SE va h.k.) */
     .gatefold-container {
-        transform: scale(0.85);
+        transform: scale(0.65);
     }
 }

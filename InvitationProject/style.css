@@ -1380,7 +1380,7 @@ body.lang-en .back-footer-block {
     .gatefold-container {
         width: 450px;
         height: 650px;
-        transform: scale(0.6);
+        transform: scale(0.7);
         /* Asosiy masshtab */
         transform-origin: center;
         transform-style: preserve-3d !important;

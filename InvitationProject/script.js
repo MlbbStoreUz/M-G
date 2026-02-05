@@ -3,6 +3,63 @@
  * TO'Y TAKLIFNOMASI - SKRIPT FAYLI (SCRIPT.JS)
  * ----------------------------------------------------------------
  * 
+ * --- XAVFSIZLIK TIZIMI (SECURITY SYSTEM) ---
+ * Kodni himoyalash va ko'chirishni oldini olish uchun.
+ */
+
+(function () {
+    // 1. O'ng tugmani bloklash (Context Menu)
+    document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        return false;
+    });
+
+    // 2. Klaviatura tugmalarini bloklash (Shortcuts)
+    document.addEventListener('keydown', function (e) {
+        // F12 (DevTools)
+        if (e.key === 'F12' || e.keyCode === 123) {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl+Shift+I (Inspect), Ctrl+Shift+J (Console), Ctrl+Shift+C (Elements)
+        if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl+U (View Source)
+        if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) {
+            e.preventDefault();
+            return false;
+        }
+
+        // Ctrl+S (Save), Ctrl+P (Print)
+        if (e.ctrlKey && (e.key === 'S' || e.key === 's' || e.key === 'P' || e.key === 'p')) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    // 3. Anti-Debugger (Inspect ochilganda ishlaydi)
+    setInterval(function () {
+        const before = new Date().getTime();
+        debugger; // Inspect ochiq bo'lsa,shu yerda to'xtab qoladi
+        const after = new Date().getTime();
+        if (after - before > 100) {
+            // Agar debugger ushlab qolsa, sahifani oqartirib qo'yish yoki yopish
+            document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#000;color:red;font-size:24px;font-family:sans-serif;">Xavfsizlik tizimi tomonidan bloklandi!</div>';
+        }
+    }, 1000);
+
+    // 4. Console Cleare
+    // Har safar konsol ochilganda uni tozalab tashlashga harakat qiladi
+    if (window.console || window.console.firebug) {
+        console.clear();
+    }
+})();
+
+/**
  * --- SOZLAMALAR (CONFIG) ---
  * Loyihaning asosiy ma'lumotlarini (ismlar, sana, til) shu yerdan o'zgartiring. 
  */
